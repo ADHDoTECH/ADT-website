@@ -13,8 +13,12 @@ An event ADHDoTECH has already held (a lecture, workshop or meetup), shown on th
 _Avoid_: session, event page, webinar
 
 **Members Area**:
-The pages only ADHDoTECH members may read, including the pricing plans, opened with the Shared Password.
+The pages only ADHDoTECH members may read, opened with the Shared Password: the Mentor Kit and the content for program graduates.
 _Avoid_: member portal, private pages, login area
+
+**Mentor Kit**:
+The Members Area page that holds the materials for ADHDoTECH's mentors (Hebrew: ערכת מנטורים).
+_Avoid_: About
 
 **Shared Password**:
 The single password ADHDoTECH gives its members to open the Members Area; there are no individual member accounts.

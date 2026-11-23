@@ -1,8 +1,10 @@
 ---
 layout: layouts/base.njk
 ---
-{#- A blog post: title, author and date, then the post. Its front matter also has
-    `image` (the cover, for the blog list and social sharing) and `excerpt`. -#}
+{#- A blog post: title, author, date and reading time, then the post. Its front matter also has
+    `image` (the cover: the blog list and social sharing) and `excerpt` (the blog list).
+    Hebrew posts are in src/post/, English posts in src/en/post/ under the same file name. -#}
+{%- set t = site[lang] -%}
 <article class="post">
   <header class="post-header">
     <h1>{{ title }}</h1>
@@ -10,7 +12,13 @@ layout: layouts/base.njk
       {%- if authorImage %}<img src="{{ authorImage }}" alt="" width="32" height="32">{% endif -%}
       <span>{{ author }}</span>
       <time datetime="{{ page.date | isoDate }}">{{ page.date | longDate(lang) }}</time>
+      {%- if minutesToRead %}
+      <span>{{ minutesToRead }} {{ t.minutesToRead }}</span>
+      {%- endif %}
     </p>
   </header>
   {{ content | safe }}
+  <footer class="post-footer">
+    <a href="{{ '/blog' if lang == 'he' else '/en/blog' }}">{{ t.backToBlog }}</a>
+  </footer>
 </article>

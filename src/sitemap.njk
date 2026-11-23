@@ -1,0 +1,21 @@
+---
+permalink: /sitemap.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+{#- The sitemap of the new site, for search engines: every page in both languages,
+    each with its counterpart in the other language. -#}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for p in collections.all %}
+{%- set plang = "en" if p.url.startsWith("/en/") else "he" %}
+{%- set other = p.url | counterpart(plang, collections.all) %}
+  <url>
+    <loc>{{ site.url }}{{ p.url | encodeUrl }}</loc>
+    {%- if other %}
+    <xhtml:link rel="alternate" hreflang="{{ plang }}" href="{{ site.url }}{{ p.url | encodeUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="{{ 'he' if plang == 'en' else 'en' }}" href="{{ site.url }}{{ other | encodeUrl }}"/>
+    {%- endif %}
+  </url>
+{%- endfor %}
+</urlset>

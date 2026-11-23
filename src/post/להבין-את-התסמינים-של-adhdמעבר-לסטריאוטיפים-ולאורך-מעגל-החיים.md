@@ -87,15 +87,9 @@ templateEngineOverride: md
 7. Mette C, Oberste M, Vogel O, et al. Time perception in adult ADHD: findings from a decade—a review. *Int J Environ Res Public Health.* 2023;20(4):3098. doi:10.3390/ijerph20043098.
 8. Beheshti A, Chavanon ML, Christiansen H. Emotion dysregulation in adults with attention-deficit/hyperactivity disorder: a meta-analysis. *BMC Psychiatry.* 2020;20:120. doi:10.1186/s12888-020-2442-7.
 9. Baweja R, Mayes SD, et al. New innovations in ADHD care: recent advances. *Psychiatry (Edgmont).* 2024;**(review)**. PMCID: PMC11302246. (Overview, including functional risks/comorbidity context.)
-
-10\. Platania NM, Starreveld DEJ, Wynchank D, Beekman ATF, Kooij S. Bias by gender: exploring gender-based differences in the endorsement of ADHD symptoms and impairment among adult patients. *Front Glob Women’s Health.* 2025;6:1549028. doi:10.3389/fgwh.2025.1549028.
-
-11\. Dimitri D, Delia G, Cavallo F, Varini M, Fioretto F. Sex differences in children and adolescents with ADHD: a literature review. *Front Child Adolesc Psychiatry.* 2025;4:1582502. doi:10.3389/frcha.2025.1582502.
-
-12\. Scottish ADHD Coalition, ADHD Foundation. *An Employers’ Guide to ADHD in the Workplace.* 2022. (Practical accommodations.)
-
-13\. Hupfeld KE, Osborne JB, Tran QT, Hyatt HW, Abagis TR, Shah P. Validation of the Dispositional Adult Hyperfocus Questionnaire (AHQ-D). *Sci Rep.* 2024;14:19460. doi:10.1038/s41598-024-70028-y.
-
-14\. Ishii S, Okada M, Okazaki A. Hyperfocus symptom and internet addiction in individuals with ADHD traits. *Front Psychiatry.* 2023;14:1127777. doi:10.3389/fpsyt.2023.1127777.
-
-15\. Schippers LM, et al. Associations between ADHD traits and self-reported hyperfocus, sensory processing sensitivity, and cognitive flexibility. *Cognition.* 2024;**(in press)**. doi:10.1016/j.cognition.2024.105809.
+10. Platania NM, Starreveld DEJ, Wynchank D, Beekman ATF, Kooij S. Bias by gender: exploring gender-based differences in the endorsement of ADHD symptoms and impairment among adult patients. *Front Glob Women’s Health.* 2025;6:1549028. doi:10.3389/fgwh.2025.1549028.
+11. Dimitri D, Delia G, Cavallo F, Varini M, Fioretto F. Sex differences in children and adolescents with ADHD: a literature review. *Front Child Adolesc Psychiatry.* 2025;4:1582502. doi:10.3389/frcha.2025.1582502.
+12. Scottish ADHD Coalition, ADHD Foundation. *An Employers’ Guide to ADHD in the Workplace.* 2022. (Practical accommodations.)
+13. Hupfeld KE, Osborne JB, Tran QT, Hyatt HW, Abagis TR, Shah P. Validation of the Dispositional Adult Hyperfocus Questionnaire (AHQ-D). *Sci Rep.* 2024;14:19460. doi:10.1038/s41598-024-70028-y.
+14. Ishii S, Okada M, Okazaki A. Hyperfocus symptom and internet addiction in individuals with ADHD traits. *Front Psychiatry.* 2023;14:1127777. doi:10.3389/fpsyt.2023.1127777.
+15. Schippers LM, et al. Associations between ADHD traits and self-reported hyperfocus, sensory processing sensitivity, and cognitive flexibility. *Cognition.* 2024;**(in press)**. doi:10.1016/j.cognition.2024.105809.

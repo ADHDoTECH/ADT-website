@@ -3,13 +3,15 @@
     "date": "2025-10-28",
     "time": "20:00–21:00",
     "title": {
-      "he": "הרצאת אוקטוברI נשים עם הפרעת קשב ופעלתנות יתר, האם יש דבר כזה בכלל? ד״ר רוית גרומברג ורדי"
+      "he": "הרצאת אוקטובר | נשים עם הפרעת קשב ופעלתנות יתר, האם יש דבר כזה בכלל? ד״ר רוית גרומברג ורדי",
+      "en": "October lecture | Women with ADHD: is there even such a thing? Dr. Ravit Grumberg Vardi"
     },
     "description": {
-      "he": "האם קיימים הבדלים בין ההפרעה בקרב נשים לעומת ההפרעה בקרב גברים?\nכיצד היא משפיעה על מרכיבי אישיות שונים?\nכיצד היא משפיעה על המערכת הזוגית?\nהאם יש מה לעשות?"
+      "he": "האם קיימים הבדלים בין ההפרעה בקרב נשים לעומת ההפרעה בקרב גברים?\nכיצד היא משפיעה על מרכיבי אישיות שונים?\nכיצד היא משפיעה על המערכת הזוגית?\nהאם יש מה לעשות?",
+      "en": "Is ADHD different in women than in men?\nHow does it affect different aspects of personality?\nHow does it affect a couple's relationship?\nCan anything be done about it?"
     },
     "image": "/media/lecture-2025-10-28.webp",
-    "location": "Zoom",
+    "location": { "he": "Zoom", "en": "Zoom" },
     "recording": null,
     "wixSlug": "hrzt-wqtwbri-nsym-m-hprt-qsb-wpltnwt-ytr-hm-ys-dbr-kzh-bkll-dr-rwyt-grwmbrg-wrdy"
   },
@@ -17,13 +19,15 @@
     "date": "2025-07-16",
     "time": "20:30–21:30",
     "title": {
-      "he": "הרצאת יוליI איך סטרס הורס לכם את הריכוז? נוהר אבלס וגת ברמי 'מרכז שלמים'"
+      "he": "הרצאת יולי | איך סטרס הורס לכם את הריכוז? נוהר אבלס וגת ברמי 'מרכז שלמים'",
+      "en": "July lecture | How is stress ruining your concentration? Nohar Abeles and Gat Barami, Shlemim Center"
     },
     "description": {
-      "he": "עובדים עם הפרעת קשב מתמודדים עכשיו עם אתגר כפול:\n ✅ סטרס יומיומי רגיל מעבודה\n ✅ סטרס מתמשך מהמלחמה\nהתוצאה המוח תקוע במצב עוררות שגורם לו לא להצליח להתרכז במשימות רגילות, עייפות מנטלית קיצונית, להרגיש שאתם לא מתפקדים כמו פעם ועוד. תצטרפו אלינו להרצאה מרקת ללמוד מה כן ניתן לעשות!"
+      "he": "עובדים עם הפרעת קשב מתמודדים עכשיו עם אתגר כפול:\n ✅ סטרס יומיומי רגיל מעבודה\n ✅ סטרס מתמשך מהמלחמה\nהתוצאה המוח תקוע במצב עוררות שגורם לו לא להצליח להתרכז במשימות רגילות, עייפות מנטלית קיצונית, להרגיש שאתם לא מתפקדים כמו פעם ועוד. תצטרפו אלינו להרצאה מרתקת ללמוד מה כן ניתן לעשות!",
+      "en": "Employees with ADHD now face a double challenge:\n ✅ Ordinary everyday stress from work\n ✅ Ongoing stress from the war\nThe result: the brain is stuck in a state of arousal. It can't concentrate on ordinary tasks, you feel extreme mental fatigue, you feel you aren't functioning as you used to, and more. Join us for a fascinating lecture and learn what you can do!"
     },
     "image": "/media/lecture-2025-07-16.webp",
-    "location": "Zoom Lecture",
+    "location": { "he": "Zoom", "en": "Zoom" },
     "recording": null,
     "wixSlug": "hrzt-ywlyi-yk-strs-hwrs-lkm-t-hrykwz-nwhr-bls-wgt-brmy-mrkz-slmym"
   },
@@ -31,13 +35,15 @@
     "date": "2025-06-17",
     "time": "20:00–21:00",
     "title": {
-      "he": "תקשיבו רגע - הפרעת קשב אצל נשים"
+      "he": "תקשיבו רגע - הפרעת קשב אצל נשים",
+      "en": "Listen for a moment: ADHD in women"
     },
     "description": {
-      "he": "פרעת קשב אצל נשים מוכרת- ועדיין לא מדברים על זה מספיק.\nהיא יכולה להסתתר מאחורי תפקוד גבוה, חיוך מנומס או ריצוי אינסופי.\nאבל מבפנים? עומס, הצפה, פער בין פוטנציאל למציאות – והתחושה ש”משהו לא בסדר אצלי\"."
+      "he": "הפרעת קשב אצל נשים מוכרת - ועדיין לא מדברים על זה מספיק.\nהיא יכולה להסתתר מאחורי תפקוד גבוה, חיוך מנומס או ריצוי אינסופי.\nאבל מבפנים? עומס, הצפה, פער בין פוטנציאל למציאות – והתחושה ש”משהו לא בסדר אצלי“.",
+      "en": "ADHD in women is a known condition, and still it isn't talked about enough.\nIt can hide behind high functioning, a polite smile or endless people-pleasing.\nBut inside? Overload, overwhelm, a gap between potential and reality, and the feeling that \"something is wrong with me\"."
     },
     "image": "/media/events/lecture-2025-06-17.png",
-    "location": "רחל כהן מנירום",
+    "location": { "he": "רחל כהן מנירום", "en": "Rachel Cohen of Nirum" },
     "recording": null,
     "wixSlug": "tqsybw-rg-hprt-qsb-zl-nsym"
   },
@@ -45,13 +51,15 @@
     "date": "2025-03-19",
     "time": "20:30–21:30",
     "title": {
-      "he": "טיפול קוגפן, איך זה עובד ואיך זה ישנה את איכות החיים שלך."
+      "he": "טיפול קוגפן, איך זה עובד ואיך זה ישנה את איכות החיים שלך.",
+      "en": "CogFun therapy: how it works and how it will change your quality of life"
     },
     "description": {
-      "he": "בואו לגלות את גישת CogFun, טיפול מבוסס מחקר שמעניק לכם את הכלים לנהל את הפרעת הקשב שלכם במקום שהיא תנהל אתכם."
+      "he": "בואו לגלות את גישת CogFun, טיפול מבוסס מחקר שמעניק לכם את הכלים לנהל את הפרעת הקשב שלכם במקום שהיא תנהל אתכם.",
+      "en": "Discover the CogFun approach, a research-based therapy that gives you the tools to manage your ADHD instead of letting it manage you."
     },
     "image": "/media/events/lecture-2025-03-19.webp",
-    "location": "Zoom",
+    "location": { "he": "Zoom", "en": "Zoom" },
     "recording": null,
     "wixSlug": "typwl-qwgpn-yk-zh-wbd-wyk-zh-ysnh-t-ykwt-hhyym-slk"
   },
@@ -59,13 +67,15 @@
     "date": "2025-02-24",
     "time": "20:00–21:00",
     "title": {
-      "he": "חסמים, פחדים ואיך מנהלים אותם"
+      "he": "חסמים, פחדים ואיך מנהלים אותם",
+      "en": "Blocks, fears and how to manage them"
     },
     "description": {
-      "he": "חגית קליימן ממרכז צופן\nמאמנת מוסמכת ומתמחה באימון א.נשים עם הפרעת קשב ופעלתנות יתר\nנלמד איך להתמודד עם חסמים, תקיעויות ומחשבות שליליות באמצעות כלים מעולמות האימון, הפסיכו-דרמה ועוד\n\n24/02/2025 | 20:00"
+      "he": "חגית קליימן ממרכז צופן\nמאמנת מוסמכת ומתמחה באימון א.נשים עם הפרעת קשב ופעלתנות יתר\nנלמד איך להתמודד עם חסמים, תקיעויות ומחשבות שליליות באמצעות כלים מעולמות האימון, הפסיכו-דרמה ועוד",
+      "en": "Hagit Kleiman of the Tsofen Center\nA certified coach who specializes in coaching people with ADHD\nWe'll learn how to deal with blocks, getting stuck and negative thoughts, with tools from coaching, psychodrama and more"
     },
     "image": "/media/events/lecture-2025-02-24.webp",
-    "location": "zoom",
+    "location": { "he": "Zoom", "en": "Zoom" },
     "recording": null,
     "wixSlug": "hsmym-phdym-wyk-mnhlym-wtm"
   }

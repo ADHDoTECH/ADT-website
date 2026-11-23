@@ -1,7 +1,75 @@
 ---
 title: Home
+seoTitle: "ADHD in High-Tech | ADHDoTECH"
+description: "ADHDoTECH leads a change in how the high-tech industry employs people with ADHD: a mentoring program, manager training and services that turn ADHD employees' talents into an advantage for organizations."
+templateEngineOverride: njk,md
+testimonials:
+  - text: "This journey was not easy. It involved a lot of self-work, reflection, and dealing with challenges that I thought would remain constant, but together with the mentor who became a friend and with the help of the structured process of the program, we were able to identify the places where I needed to improve… Today I feel equipped with the tools and confidence to deal with day-to-day challenges."
+    name: "Hallel Levi, ADHDoTECH mentee"
+  - text: "At the end of the process, we looked at the entry and exit questionnaires: improvement in almost all indicators. I look back and it was a long journey that he went through, and he didn't notice for a moment – and suddenly it hit him, that this was him, that he did it. It was amazing."
+    name: "Gil Pantofaro, ADHDoTECH mentor"
+clients:
+  - { name: NVIDIA, image: /media/partners/nvidia_logo.svg }
+  - { name: Priority, image: /media/partners/priority.svg }
+  - { name: Reactor, image: /media/partners/reactor.png }
+  - { name: PayBox, image: /media/partners/paybox.webp }
+  - { name: TLV Tech, image: /media/tlvtech_edited.jpg }
+  - { name: Tamar's House, image: /media/partners/tamer-house.png }
+  - { name: 8200, image: /media/partners/8200_unit_logo.svg }
 ---
-{# Skeleton home page. The real home page content replaces this in
-   https://github.com/ADHDoTECH/ADT-website/issues/8 #}
-<h1>ADHDoTECH</h1>
-<p>The new ADHDoTECH website is being built.</p>
+{% from "components.njk" import quotes, logos %}
+<section class="hero">
+<img class="hero-image" src="/media/pictures/working-together-adhdotech.svg" alt="">
+<div class="hero-text">
+
+# Leveraging ADHD Employee Capabilities for Organization Success
+
+ADHDoTECH is leading the social change of inclusion, empowerment and productivity.
+
+ADHD workers bring creative thinking, the ability to function in challenging conditions and boundless energy. However, they need the right environment to realize their full potential. We provide solutions for organizations that understand the added value of a diverse workforce and want to turn it into a competitive advantage.
+
+**Want to take your organization to the next level?**
+
+{% button "Organization solutions", "/en/org-solutions" %}
+
+</div>
+</section>
+
+{% youtube "Xy4zA1i2DpA", "ADHDoTECH mentoring program video" %}
+
+<section class="band">
+
+## ADHDoTECH Together
+
+Do you have ADHD? Our mentoring program is specifically designed for people with ADHD who want to tackle the challenges of ADHD and turn them into practical tools for success in the high-tech world. In a program led by experienced mentors from the high-tech world, you will receive tools for time management, productivity, effective communication and teamwork. The program will help you strengthen your unique abilities, such as creativity, innovation and thinking outside the box.
+
+Together, we will build an action plan tailored to your personal needs to succeed in various roles in high-tech and maximize your potential.
+
+**Ready to break through?**
+
+{% button "Mentoring program", "/en/mentoring-program" %}
+
+</section>
+
+## What they say about us
+
+{{ quotes(testimonials) }}
+
+## Customers & partners
+
+Join the organizations that decided to promote ADHD workers
+
+{{ logos(clients) }}
+
+<section class="band band-join">
+<img class="band-art" src="/media/joinus1-01.svg" alt="">
+<div>
+
+## Make a difference: join us
+
+If you believe in the ability of people with ADHD to innovate, create and change – join us in building an equitable and inclusive future. A future where the unique talents of people with ADHD become a significant asset in organizations, with the help of tools for personal empowerment and professional growth.
+
+{% button "Volunteer at ADHDoTECH", "https://airtable.com/app85sfUVTraEhPQl/shrlVCicXxBsNEMIc" %} {% button "Donate", site.en.donateHref %}
+
+</div>
+</section>

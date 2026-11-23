@@ -2,48 +2,120 @@
 // Page text does not belong here: it lives in each page's own file.
 
 const email = "info@adhdotech.org";
+const mailto = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+
+// Links that open forms or files outside the site (Stage 1 has no forms of its own).
+const forms = {
+  newsletter: "https://forms.monday.com/forms/890a3ccf011cced519ee6f486fbfbcb2?r=euc1",
+  guestLecturer: "https://forms.monday.com/forms/c2c90977f69e1c10e606e62f8f2b3b74?r=euc1",
+  volunteer: "https://forms.monday.com/forms/1a10cc7fd472f55a15c388a668682bb4?r=euc1",
+};
+// One Google Drive file holds both the accessibility statement and the terms of use (Hebrew).
+const legalDoc = "https://drive.google.com/file/d/1_v6rl0_fm4k40YqIo4aoEQFIt31fI0fW/view";
 
 export default {
   name: "ADHDoTECH",
   url: "https://www.adhdotech.org",
   email,
   tagline: "Unlocking ADHD Talents in High-Tech",
-
-  // Contact and Donate are email links (no forms or payments in Stage 1).
-  contactHref: `mailto:${email}`,
+  // The image shown when a page is shared on social media, unless the page sets `image`.
+  shareImage: "/media/logo/copy-of-round-logo.png",
 
   social: [
     { name: "Instagram", href: "https://www.instagram.com/adhdotech/" },
     { name: "Facebook", href: "https://www.facebook.com/groups/604119371278871" },
     { name: "LinkedIn", href: "https://www.linkedin.com/company/adhdotech/" },
     { name: "YouTube", href: "https://www.youtube.com/@ADHDoTECH" },
+    { name: "Eventbrite", href: "https://www.eventbrite.ie/o/adhdotech-81965760923" },
   ],
 
   he: {
     dir: "rtl",
+    locale: "he_IL",
     home: "/",
     languageName: "עברית",
     skipToContent: "דלג לתוכן",
     menuLabel: "תפריט ראשי",
     homeLabel: "דף הבית",
+    // Contact and Donate are email links (no forms or payments in Stage 1).
     contact: "צרו קשר",
+    contactHref: mailto("צור קשר - אתר ADHDoTECH"),
     donate: "תרמו לעמותה",
-    donateHref: `mailto:${email}?subject=${encodeURIComponent("תרומה לעמותה")}`,
+    donateHref: mailto("תרומה לעמותה"),
     followUs: "עקבו אחרינו",
+    community: {
+      heading: "הצטרפו לקהילה",
+      links: [
+        { label: "הירשמו לניוזלטר שלנו", href: forms.newsletter },
+        { label: "רישום לשיתוף פעולה/מרצה אורח בקהילה", href: forms.guestLecturer },
+      ],
+    },
+    more: {
+      heading: "מידע נוסף",
+      links: [
+        { label: "שאלות ותשובות", href: "/q-a" },
+        { label: "התנדבו ב-ADHDoTECH", href: forms.volunteer },
+        { label: "הרצאות אחרונות", href: "/events-recording" },
+        { label: "שירותים לארגונים", href: "/org-solutions" },
+        { label: "תוכנית המנטורינג", href: "/mentoring-program" },
+        { label: "גלריה", href: "/gallery" },
+        { label: "צרו קשר", href: "/contact" },
+      ],
+    },
+    legal: [
+      { label: "הצהרת נגישות", href: legalDoc },
+      { label: "תנאי שימוש ותקנון", href: legalDoc },
+    ],
     rights: "כל הזכויות שמורות.",
+    // Words used by the blog and the Past Events list.
+    blog: "בלוג",
+    backToBlog: "לכל הפוסטים",
+    readMore: "להמשך קריאה",
+    minutesToRead: "דקות קריאה",
+    recording: "צפייה בהקלטה",
   },
 
   en: {
     dir: "ltr",
+    locale: "en_US",
     home: "/en/",
     languageName: "English",
     skipToContent: "Skip to content",
     menuLabel: "Main menu",
     homeLabel: "Home",
     contact: "Contact us",
+    contactHref: mailto("Contact - ADHDoTECH website"),
     donate: "Donate",
-    donateHref: `mailto:${email}?subject=${encodeURIComponent("Donation")}`,
+    donateHref: mailto("Donation"),
     followUs: "Follow us",
+    community: {
+      heading: "Join our community",
+      links: [
+        { label: "Join our newsletter", href: forms.newsletter },
+        { label: "Collaborate or guest-lecture in our community", href: forms.guestLecturer },
+      ],
+    },
+    more: {
+      heading: "Quick navigation",
+      links: [
+        { label: "Questions and answers", href: "/en/q-a" },
+        { label: "Volunteer at ADHDoTECH", href: forms.volunteer },
+        { label: "Recent lectures", href: "/en/events-recording" },
+        { label: "Services for organizations", href: "/en/org-solutions" },
+        { label: "Mentoring program", href: "/en/mentoring-program" },
+        { label: "Gallery", href: "/en/gallery" },
+        { label: "Contact us", href: "/en/contact" },
+      ],
+    },
+    legal: [
+      { label: "Accessibility statement (in Hebrew)", href: legalDoc },
+      { label: "Terms of use (in Hebrew)", href: legalDoc },
+    ],
     rights: "All rights reserved.",
+    blog: "Blog",
+    backToBlog: "All posts",
+    readMore: "Read more",
+    minutesToRead: "min read",
+    recording: "Watch the recording",
   },
 };

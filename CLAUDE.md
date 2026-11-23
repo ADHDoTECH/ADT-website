@@ -27,7 +27,8 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 - Hebrew is the main language, right-to-left, at the root: `src/about.md` → `/about`.
 - English is left-to-right under `/en/`: `src/en/about.md` → `/en/about`.
 - Paths keep the Wix paths (`/about`, `/post/<slug>`, `/en/about`). Every page builds to `<path>.html`, and Firebase serves it without `.html` (`cleanUrls`). See `eleventy.config.js`.
-- `lang` and the layout come from the folder: `src/src.11tydata.json` (Hebrew) and `src/en/en.11tydata.json` (English). A page sets only its own front matter: `title`, and optionally `description`.
+- `lang` and the layout come from the folder: `src/src.11tydata.json` (Hebrew) and `src/en/en.11tydata.json` (English). A page sets only its own front matter: `title`, `description`, and optionally `seoTitle` (the whole `<title>`, used by the home pages) and `image` (the social share image; default the round logo).
+- Pages are Markdown with Nunjucks. Lists that repeat a pattern (team, testimonials, service cards, logos, press items, documents, figures) sit in the page's front matter and are rendered by the macros in `src/_includes/components.njk`, e.g. `{% from "components.njk" import people %}` then `{{ people(team) }}`. Wrap Markdown in a `<section class="band">` with a blank line after the opening tag and before the closing one. Buttons: `{% button "<label>", "<href>" %}`.
 - The language switch links a page to the page with the same path in the other language (`/about` ↔ `/en/about`). When there is none, it links to the other language's home page.
 
 ## Where things belong
@@ -37,7 +38,10 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | Hebrew page | `src/<wix-path>.md` (home: `src/index.njk`) | `/<wix-path>` |
 | English page | `src/en/<wix-path>.md`, same file name as the Hebrew page | `/en/<wix-path>` |
 | Blog post | `src/post/<slug>.md`, the slug as on Wix; layout `src/_includes/layouts/post.njk` | `/post/<slug>` |
-| Past Events | data: `src/_data/pastEvents.json`, one entry per Past Event, newest first (date, time, title and description per language, image, recording link); listed by the events page | – |
+| English blog post | `src/en/post/<slug>.md`, the same file name as the Hebrew post | `/en/post/<slug>` |
+| Blog list | `src/blog.md`, `src/en/blog.md`; layout `src/_includes/layouts/blog.njk` lists the language's posts, newest first | `/blog`, `/en/blog` |
+| Past Events | data: `src/_data/pastEvents.json`, one entry per Past Event, newest first (date, time, title, description and location per language, image, recording link, Wix slug); listed by the events page (`/blank-1`) and Recent Lectures (`/events-recording`). Each entry's old `/event-details/<slug>` redirects to its place in the list (`firebase.json`) | – |
+| Gallery photos | data: `src/_data/gallery.json`, the same for both languages | – |
 | Media the pages use (images, PDFs) | `src/media/<Wix folder>/<file>` (Wix's root folder: `src/media/<file>`; Wix stock images: `src/media/wix-stock/`), resized for the web. `wix-export/media-map.csv` maps each file to its Wix URL | `/media/...` |
 | Videos | unlisted on YouTube (@ADHDoTECH), embedded with `{% youtube "<id>", "<title>" %}` | – |
 | Wix page text and layout, as captured | `wix-export/pages/{he,en}/<slug>.md` (links already point at `/media/` and YouTube) | – |
@@ -48,11 +52,13 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | Styles | `src/assets/site.css` (plain CSS, no framework) | `/assets/site.css` |
 | Logo, favicon | `src/assets/` | `/assets/...` |
 | Redirects for removed Wix pages | `redirects` in `firebase.json` | – |
+| Sitemap for search engines | `src/sitemap.njk`, every page with its other-language page; `src/robots.txt` | `/sitemap.xml` |
 
 - No videos or files over a few MB in git (GitHub rejects files over 100 MB). Videos go on YouTube; the backup of the Wix media the site used is in the ADT - Main shared drive, `Marketing/Marketing New/Website/wix-media-backup` (issue 11).
 - Nothing the site uses may point at `wixstatic.com`: copy the file into `src/media/`.
 - Contact and Donate are email links to info@adhdotech.org (`site.js`). Stage 1 has no forms, payments or logins.
 - Removed Wix pages redirect to the home page of their language (`/` or `/en/`), with a 301 in `firebase.json`.
+- The menu's Mentor Kit (`/about-1`) has no page until the Members Area is built (issue 9).
 
 ## Look
 

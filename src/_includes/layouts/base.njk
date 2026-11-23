@@ -1,23 +1,38 @@
 {#- The one shared layout: header (logo, menu, language switch), page content, footer.
-    `lang` is "he" for pages under src/ and "en" for pages under src/en/. -#}
+    `lang` is "he" for pages under src/ and "en" for pages under src/en/.
+    Front matter a page may set: `title` (shown as "<title> | ADHDoTECH"), `seoTitle` (the
+    whole <title> instead), `description`, and `image` (the social share image). -#}
 {%- set t = site[lang] -%}
 {%- set otherLang = "en" if lang == "he" else "he" -%}
 {%- set translationUrl = page.url | counterpart(lang, collections.all) -%}
 {%- set otherUrl = translationUrl or site[otherLang].home -%}
+{%- set fullTitle = seoTitle or ((title + " | " + site.name) if title else site.name) -%}
+{%- set shareImage = image or site.shareImage -%}
 <!doctype html>
 <html lang="{{ lang }}" dir="{{ t.dir }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <title>{{ fullTitle }}</title>
   {%- if description %}
   <meta name="description" content="{{ description }}">
   {%- endif %}
-  <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url | encodeUrl }}">
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url | encodeUrl }}">
   {%- if translationUrl %}
-  <link rel="alternate" hreflang="{{ otherLang }}" href="{{ site.url }}{{ translationUrl }}">
+  <link rel="alternate" hreflang="{{ otherLang }}" href="{{ site.url }}{{ translationUrl | encodeUrl }}">
   {%- endif %}
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:type" content="{{ 'article' if wixPostId else 'website' }}">
+  <meta property="og:locale" content="{{ t.locale }}">
+  <meta property="og:title" content="{{ title or fullTitle }}">
+  {%- if description or excerpt %}
+  <meta property="og:description" content="{{ description or excerpt }}">
+  {%- endif %}
+  <meta property="og:url" content="{{ site.url }}{{ page.url | encodeUrl }}">
+  <meta property="og:image" content="{{ site.url }}{{ shareImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap">
@@ -61,15 +76,28 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="footer-email" href="{{ site.contactHref }}">{{ site.email }}</a>
+        <p class="footer-heading">{{ t.community.heading }}</p>
+        <ul class="footer-links">
+          {%- for l in t.community.links %}
+          <li><a href="{{ l.href }}" rel="noopener">{{ l.label }}</a></li>
+          {%- endfor %}
+          <li><a class="footer-email" href="{{ t.contactHref }}">{{ site.email }}</a></li>
+        </ul>
         <p class="footer-actions">
-          <a href="{{ site.contactHref }}">{{ t.contact }}</a>
           <a class="button" href="{{ t.donateHref }}">{{ t.donate }}</a>
         </p>
       </div>
       <div>
+        <p class="footer-heading">{{ t.more.heading }}</p>
+        <ul class="footer-links">
+          {%- for l in t.more.links %}
+          <li><a href="{{ l.href }}"{% if l.href.startsWith("http") %} rel="noopener"{% endif %}>{{ l.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
         <p class="footer-heading">{{ t.followUs }}</p>
-        <ul class="social">
+        <ul class="footer-links">
           {%- for s in site.social %}
           <li><a href="{{ s.href }}" rel="noopener">{{ s.name }}</a></li>
           {%- endfor %}
@@ -78,6 +106,11 @@
     </div>
     <div class="wrap footer-legal">
       <p>© {% year %} {{ site.name }}. {{ t.rights }}</p>
+      <ul class="legal-links">
+        {%- for l in t.legal %}
+        <li><a href="{{ l.href }}" rel="noopener">{{ l.label }}</a></li>
+        {%- endfor %}
+      </ul>
     </div>
   </footer>
 </body>

@@ -1,0 +1,95 @@
+{#- Building blocks for the pages. A page lists its people, quotes, cards and so on in its
+    front matter and renders them with these macros:
+
+      {% from "components.njk" import people, quotes %}
+      {{ people(team) }}
+
+    Each macro writes compact HTML with no blank lines, so Markdown leaves it as it is.
+    Text in these lists is plain text or HTML, not Markdown. -#}
+
+{#- Team members: name, role (may hold a link), image, linkedin. -#}
+{% macro people(list) -%}
+<ul class="people">
+{%- for p in list %}<li class="person">
+{%- if p.image %}<img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" width="160" height="160">{% endif -%}
+<p class="person-name">{{ p.name }}</p><p class="person-role">{{ p.role | safe }}</p>
+{%- if p.linkedin %}<p class="person-link"><a href="{{ p.linkedin }}" rel="noopener">LinkedIn<span class="visually-hidden"> – {{ p.name }}</span></a></p>{% endif -%}
+</li>{% endfor -%}
+</ul>
+{%- endmacro %}
+
+{#- Testimonials: text, name, and optionally image and link (the person's LinkedIn). -#}
+{% macro quotes(list) -%}
+<div class="quotes">
+{%- for q in list %}<figure class="quote">
+{%- if q.image %}<img class="quote-photo" src="{{ q.image }}" alt="" loading="lazy" width="96" height="96">{% endif -%}
+<blockquote><p>{{ q.text | safe }}</p></blockquote>
+<figcaption>{% if q.link %}<a href="{{ q.link }}" rel="noopener">{{ q.name }}</a>{% else %}{{ q.name }}{% endif %}</figcaption>
+</figure>{% endfor -%}
+</div>
+{%- endmacro %}
+
+{#- Services: title, image, text, button {label, href}. -#}
+{% macro cards(list) -%}
+<ul class="cards">
+{%- for c in list %}<li class="card">
+{%- if c.image %}<img src="{{ c.image }}" alt="" loading="lazy">{% endif -%}
+<h3>{{ c.title }}</h3><p>{{ c.text | safe }}</p>
+{%- if c.button %}<p class="card-action"><a class="button" href="{{ c.button.href }}">{{ c.button.label }}</a></p>{% endif -%}
+</li>{% endfor -%}
+</ul>
+{%- endmacro %}
+
+{#- Client and partner logos: name, image. -#}
+{% macro logos(list) -%}
+<ul class="logos">
+{%- for l in list %}<li><img src="{{ l.image }}" alt="{{ l.name }}" loading="lazy"></li>{% endfor -%}
+</ul>
+{%- endmacro %}
+
+{#- A photo gallery: a list of image paths. Each photo opens full size.
+    kind "sheets" shows whole pages (information sheets) instead of cropped photos. -#}
+{% macro gallery(list, alt, kind) -%}
+<ul class="gallery{% if kind %} gallery-{{ kind }}{% endif %}">
+{%- for src in list %}<li><a href="{{ src }}"><img src="{{ src }}" alt="{{ alt }}" loading="lazy"></a></li>{% endfor -%}
+</ul>
+{%- endmacro %}
+
+{#- Press articles and podcasts: headline, title, href, byline, image. -#}
+{% macro press(list) -%}
+<ol class="press">
+{%- for p in list %}<li class="press-item">
+{%- if p.image %}<a class="press-image" href="{{ p.href }}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{{ p.image }}" alt="" loading="lazy"></a>{% endif -%}
+<div><h2>{{ p.headline }}</h2><p class="press-title"><a href="{{ p.href }}" rel="noopener">{{ p.title }}</a></p>
+{%- if p.byline %}<p class="press-byline">{{ p.byline }}</p>{% endif %}</div>
+</li>{% endfor -%}
+</ol>
+{%- endmacro %}
+
+{#- Documents to download: title, file, label (the link text), note (e.g. "in Hebrew"). -#}
+{% macro docs(list) -%}
+<ul class="docs">
+{%- for d in list %}<li><span class="doc-title">{{ d.title }}</span> <a href="{{ d.file }}">{{ d.label }}</a>{% if d.note %} <span class="doc-note">{{ d.note }}</span>{% endif %}</li>{% endfor -%}
+</ul>
+{%- endmacro %}
+
+{#- The Past Events (src/_data/pastEvents.json), newest first, in one language.
+    Each has an id (its Wix slug), so the old /event-details/<slug> addresses can point at it. -#}
+{% macro pastEventList(events, lang, recordingLabel) -%}
+<ol class="events">
+{%- for e in events %}<li class="event" id="{{ e.wixSlug }}">
+{%- if e.image %}<img src="{{ e.image }}" alt="" loading="lazy">{% endif -%}
+<div><h3>{{ e.title[lang] }}</h3>
+<p class="event-meta"><time datetime="{{ e.date }}">{{ e.date | longDate(lang) }}</time> <span dir="ltr">{{ e.time }}</span>{% if e.location %} · {{ e.location[lang] }}{% endif %}</p>
+<p>{{ e.description[lang] | nl2br | safe }}</p>
+{%- if e.recording %}<p><a class="button" href="{{ e.recording }}">{{ recordingLabel }}</a></p>{% endif %}</div>
+</li>{% endfor -%}
+</ol>
+{%- endmacro %}
+
+{#- Figures: value (e.g. "31%"), text. -#}
+{% macro stats(list) -%}
+<ul class="stats">
+{%- for s in list %}<li><strong>{{ s.value }}</strong> <span>{{ s.text }}</span></li>{% endfor -%}
+</ul>
+{%- endmacro %}

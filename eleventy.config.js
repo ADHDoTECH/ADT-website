@@ -7,6 +7,7 @@ export default function (eleventyConfig) {
   // Copied to the output as they are.
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/media");
+  eleventyConfig.addPassthroughCopy("src/robots.txt");
 
   // Every page builds to `<file path>.html` (src/about.md -> _site/about.html).
   // A page can still set its own `permalink` in front matter.
@@ -38,6 +39,32 @@ export default function (eleventyConfig) {
     if (href === url) return true;
     return href !== "/" && href !== "/en/" && url.startsWith(`${href}/`);
   });
+
+  // Plain text with line breaks (a Past Event description) as HTML.
+  eleventyConfig.addFilter("nl2br", (text) =>
+    escapeAttr(text || "")
+      .replace(/>/g, "&gt;")
+      .replace(/\n/g, "<br>"),
+  );
+
+  // A button link, e.g. {% button "לתוכנית המנטורינג", "/mentoring-program" %}.
+  eleventyConfig.addShortcode(
+    "button",
+    (label, href) => `<a class="button" href="${escapeAttr(href)}">${escapeAttr(label)}</a>`,
+  );
+
+  // A page URL as it goes into <link>, <meta> and the sitemap: Hebrew slugs percent-encoded.
+  eleventyConfig.addFilter("encodeUrl", (url) => encodeURI(url));
+
+  // The blog posts of each language, newest first: src/post/ (Hebrew) and src/en/post/ (English).
+  // An English post has the same file name as its Hebrew post, so the two pair up by URL.
+  const byDateDesc = (a, b) => b.date - a.date;
+  eleventyConfig.addCollection("postsHe", (api) =>
+    api.getFilteredByGlob("src/post/*.md").sort(byDateDesc),
+  );
+  eleventyConfig.addCollection("postsEn", (api) =>
+    api.getFilteredByGlob("src/en/post/*.md").sort(byDateDesc),
+  );
 
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 

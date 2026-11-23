@@ -1,7 +1,8 @@
 // The main menu, per language, in the Wix site's order (www.adhdotech.org, 2026-11-06).
-// Paths keep the Wix paths. A link to a page that is not built yet shows the 404 page.
-// Labels are as on Wix; open questions about them (such as "About" appearing twice
-// in English) are on https://github.com/ADHDoTECH/ADT-website/issues/7.
+// Paths keep the Wix paths. The English labels were relabelled in
+// https://github.com/ADHDoTECH/ADT-website/issues/7 (Mentor Kit, Recent Lectures, In the Press).
+// The Mentor Kit (/about-1) is in the Members Area, behind the Shared Password:
+// https://github.com/ADHDoTECH/ADT-website/issues/9
 
 export default {
   he: [
@@ -28,14 +29,14 @@ export default {
     {
       label: "Mentoring Program",
       href: "/en/mentoring-program",
-      children: [{ label: "About", href: "/en/about-1" }],
+      children: [{ label: "Mentor Kit", href: "/en/about-1" }],
     },
     {
       label: "Events",
       href: "/en/blank-1",
-      children: [{ label: "Resources", href: "/en/events-recording" }],
+      children: [{ label: "Recent Lectures", href: "/en/events-recording" }],
     },
-    { label: "Projects", href: "/en/s-projects-side-by-side" },
+    { label: "In the Press", href: "/en/s-projects-side-by-side" },
     { label: "More info", href: "/en/onpager" },
     { label: "Blog", href: "/en/blog" },
   ],

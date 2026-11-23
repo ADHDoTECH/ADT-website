@@ -4,40 +4,58 @@ lang: en
 source: https://www.adhdotech.org/en/onpager
 title: "More info  | ADHDoTECH"
 description: "קראו עוד על האתגרים והפערים של אנשי הקשב בהייטק וכיצד אנחנו מצמצמים אותם"
-og_image: https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png/v1/fit/w_2500,h_1330,al_c/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png
+og_image: /media/logo/copy-of-round-logo.png
 captured: 2026-11-06
 ---
 ## Resources and download brochures
 
 ### Effective Management Workshop
 
-[Document: ADT - Managers Training Brochure-eng.pdf](https://www.adhdotech.org/_files/ugd/fda54b_d1bcbb34c08a40008d129e1b974b1282.pdf)
+[Document: ADT - Managers Training Brochure-eng.pdf](/media/pdf/managers-training-en.pdf)
 
 ### Introductory org lecture
 
-[Document: הרצאת מבוא - ADT.pdf](https://www.adhdotech.org/_files/ugd/5cca89_90ae135bfb674cd1949b689bcfe639ec.pdf)
+[Document: הרצאת מבוא - ADT.pdf](/media/pdf/intro-lecture-he.pdf)
 
 ### General information
 
-[Document: ADHDoTECH_EN.pdf](https://www.adhdotech.org/_files/ugd/fda54b_9d05847ec20d4e77a90f467d3bba7399.pdf)
+[Document: ADHDoTECH_EN.pdf](/media/pdf/adhdotech-onepager-en.pdf)
 
 ### Org ADHD Mapping
 
-[Document: org mapping - onepoager-eng.pdf](https://www.adhdotech.org/_files/ugd/fda54b_0c2e1caffdb04a0b9787affae803ccbd.pdf)
+[Document: org mapping - onepoager-eng.pdf](/media/pdf/org-mapping-en.pdf)
 
 ### Mentoring Program Performance  ESG report
 
-[Document: mentoring prog - Mentee 1- eng .pdf](https://www.adhdotech.org/_files/ugd/fda54b_c076376dbe4e4ef79616950320e9a010.pdf)
+[Document: mentoring prog - Mentee 1- eng .pdf](/media/pdf/mentee-onepager-en.pdf)
 
 ### Mentor information
 
-[Document: mentoring prog - Mentor - eng .pdf](https://www.adhdotech.org/_files/ugd/fda54b_8109b3fe7e42448888dfd1eb1f578dc0.pdf)
+[Document: mentoring prog - Mentor - eng .pdf](/media/pdf/mentor-onepager-en.pdf)
 
 ### Mentees  Information
 
-[Document: mentoring prog - Mentee 1- eng .pdf](https://www.adhdotech.org/_files/ugd/fda54b_c076376dbe4e4ef79616950320e9a010.pdf)
+[Document: mentoring prog - Mentee 1- eng .pdf](/media/pdf/mentee-onepager-en.pdf)
 
-![Image](https://static.wixstatic.com/media/5cca89_98c5414f64604b91aeb969901342aa66~mv2.jpg)
+<!-- slideshow 1 of 1 (Wix Pro Gallery): 10 items; in the order Wix shows them (from the Wix Pro Gallery API, 2026-11-23). -->
 
-![Image](https://static.wixstatic.com/media/5cca89_c9c06980e97948a5b50a1d01b9160d9a~mv2.jpg)
+![Image: Introducing the ADHDoTECH Association](/media/pdf/adt-general-one-pager-1.jpg)
+
+![Image: מידע על העמותה - 2](/media/pdf/adt-general-one-pager-2.jpg)
+
+![Image](/media/pdf/intro-lecture-he.webp)
+
+![Image: מיפוי ADHD אירגוני](/media/pdf/org-mapping-serv-onepage-heb.jpg)
+
+![Image](/media/pdf/mentoring-prog-mentor-eng.jpg)
+
+![Image](/media/pdf/mentoring-prog-mentee-eng.jpg)
+
+![Image](/media/pdf/adt-mentor-one-pager.jpg)
+
+![Image](/media/pdf/adt-mentee-one-pager.jpg)
+
+![Image](/media/pdf/managers-training-he-2.webp)
+
+![Image](/media/pdf/managers-training-he-1.webp)
 

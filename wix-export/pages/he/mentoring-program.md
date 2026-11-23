@@ -4,7 +4,7 @@ lang: he
 source: https://www.adhdotech.org/mentoring-program
 title: "תוכנית המנטורינג | ADHDoTECH"
 description: "אם אתם מתמודדים עם הפרעת קשב וריכוז ומחפשים כלים שיסייעו לכם להפיק את המקסימום מעצמכם בעבודה בעולם ההייטק ובכלל, תכנית המנטורינג שלנו היא התשובה עבורכם. תכנית ייחודית זו מיועדת למי שרוצה להפוך את האתגרים האישיים ליתרונות מקצועיים ולהציב את הפרעת הקשב במקום של צמיחה והתפתחות."
-og_image: https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png/v1/fit/w_2500,h_1330,al_c/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png
+og_image: /media/logo/copy-of-round-logo.png
 captured: 2026-11-06
 ---
 # תכנית המנטורינג הייחודית  ל-ADHDoers: המסלול להצלחה בהייטק
@@ -18,9 +18,9 @@ captured: 2026-11-06
 
 בסיומה של התוכנית, יועבר דוח מסכם לחניך ולמנטור, ובמקרים של מימון חיצוני – גם ללקוחות התוכנית, בכפוף לאישור החניך.
 
-[Video: Your Video Title — file תכנית מנטורינג (מנטיז).mp4](https://video.wixstatic.com/video/fda54b_76cbb900254d4533ae7a7cc748a6c339/1080p/mp4/file.mp4)
+[Video: תכנית המנטורינג — YouTube vLa5k1HJTWc](https://www.youtube.com/watch?v=vLa5k1HJTWc)
 
-![Video poster: Your Video Title](https://static.wixstatic.com/media/fda54b_76cbb900254d4533ae7a7cc748a6c339f001.jpg)
+<!-- Unlisted on the ADHDoTECH YouTube channel; embed with {% youtube "vLa5k1HJTWc", "<title>" %}. -->
 
 עד כה שלושת מחזורי התוכנית שיפרו בממוצע:
 
@@ -59,7 +59,7 @@ captured: 2026-11-06
 
 מה המנטי מספרים:
 
-[![Image: הלל מנטי מחזור 3](https://static.wixstatic.com/media/5cca89_7fa0466f47d845f985dd63f93adaacab~mv2.jpeg)](https://www.linkedin.com/in/hallel-levi-qa-web/)
+[![Image: הלל מנטי מחזור 3](/media/pictures/1734979882423.jpeg)](https://www.linkedin.com/in/hallel-levi-qa-web/)
 
 > "המסע הזה לא היה קל. הוא כלל הרבה עבודה עצמית, התבוננות, והתמודדות עם אתגרים שחשבתי שיישארו קבועים, אבל יחד עם המנטור שהפך לחבר ובעזרת התהליך המובנה של המיזם, הצלחנו ביחד לזהות את המקומות שבהם אני צריך לשפר... היום אני מרגיש מצויד בכלים ובביטחון להתמודד עם אתגרי היום-יום״ –
 > (הלל לוי, מנטי)
@@ -68,7 +68,7 @@ captured: 2026-11-06
 
 מה המנטי מספרים:
 
-[![Image: מנטי אנונימי](https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42~mv2.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
+[![Image: מנטי אנונימי](/media/logo/copy-of-round-logo.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
 
 > ״הקשר עם ענת, עבורי היה החלק הכי משמעותי, זו הייתה הפעם הראשונה שהתאפשר לי לדבר על הקשיים כאישה עם הפרעת קשב בתוך עולם גברי ניורוטיפיקלי בעיקרו ולקבל תמיכה, חמלה חיצונית ולמידה לחמול לעצמי ולשמוע מממנה וללמוד ממנה על דרכי התמודדות בסיטואציות דומות לשלי. תודה לענתי (ענבר,מנטי)״
 
@@ -76,7 +76,7 @@ captured: 2026-11-06
 
 מה המנטי מספרים:
 
-[![Image: מנטי אנונימי](https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42~mv2.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
+[![Image: מנטי אנונימי](/media/logo/copy-of-round-logo.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
 
 > ״בזכות המנטור הקשוב שלי שפשוט ראה אותי לגמרי השגתי את המטרה של להשתפר בהרגלים ובהתנהלות שלי בכלל תחומי החיים, והשינוי בהרגלים היומיומיים השפיע על ההתנהלות בקריירה שלי״(ניצן,מנטי)
 
@@ -100,7 +100,7 @@ captured: 2026-11-06
 
 מה המנטורים מספרים:
 
-[![Image: גיל מנטור מחזור 2,3](https://static.wixstatic.com/media/5cca89_2e321ea26b2f425a9aa5cc87650a799b~mv2.jpeg)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
+[![Image: גיל מנטור מחזור 2,3](/media/pictures/1706985248460.jpeg)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
 
 > "בסוף התהליך הסתכלנו על שאלון כניסה מול יציאה - שיפור כמעט בכל המדדים..אני מסתכל אחורה וזאת הייתה חתיכת דרך שהוא עבר והוא לא שם לב לרגע - ופתאום זה שקע לו, שזה הוא - שהוא עשה את זה-זה היה מדהים" -
 > (גיל פנטופארו, מנטור)
@@ -109,7 +109,7 @@ captured: 2026-11-06
 
 מה המנטורים מספרים:
 
-[![Image: פולה מנטורית מחזור 2,3](https://static.wixstatic.com/media/fda54b_c1fb9b5194074d02957062367ba1e140~mv2.jpeg)](https://www.linkedin.com/in/polagershon/)
+[![Image: פולה מנטורית מחזור 2,3](/media/people/pola-gerson.jpeg)](https://www.linkedin.com/in/polagershon/)
 
 > "כל שיחה היא עמוקה ומשמעותית. לעזור למנטי שלי להתמודד עם אתגרים גם גורם לי להסתכל פנימה ולשפר הרגלים משלי. אני מרגישה שכשאני נותנת מעצמי, אני גם צומחת. המבנה של התוכנית והשיחות הכנות הופכים את החוויה הזו למדהימה."
 > (פולה לוקאש, מנטורית)
@@ -118,7 +118,7 @@ captured: 2026-11-06
 
 מה המנטורים מספרים:
 
-[![Image: רחלי מנטורית במחזור 2,3,4](https://static.wixstatic.com/media/fda54b_2a72456acd724bd4a4d128cd450f98a5~mv2.jpg)](https://www.linkedin.com/in/racheli-ben-zvi-84a8581/)
+[![Image: רחלי מנטורית במחזור 2,3,4](/media/people/img_3205_edited.jpg)](https://www.linkedin.com/in/racheli-ben-zvi-84a8581/)
 
 > "לראות את המנטי שלי מתקדם זה מתגמל בצורה מדהימה. בכל מפגש אני גם לומדת שיעורים חשובים בניהול זמן וארגון. אני אוהבת לשתף דוגמאות מהניסיון האישי שלי, ואני רואה איך ההכוונה שלי עושה הבדל אמיתי. התוכנית הזו מקדמת גם את המנטור וגם את המנטי!"
 > (רחלי בן-צבי, מנטורית)

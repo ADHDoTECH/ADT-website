@@ -36,9 +36,11 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 |---|---|---|
 | Hebrew page | `src/<wix-path>.md` (home: `src/index.njk`) | `/<wix-path>` |
 | English page | `src/en/<wix-path>.md`, same file name as the Hebrew page | `/en/<wix-path>` |
-| Blog post | `src/post/<slug>.md`, the slug as on Wix | `/post/<slug>` |
-| Past Events | data: `src/_data/pastEvents.json`, one entry per Past Event (title, date, description, image, recording link); listed by the events page | – |
-| Media the pages use (images, PDFs) | `src/media/<Wix folder>/<file>`, resized for the web | `/media/...` |
+| Blog post | `src/post/<slug>.md`, the slug as on Wix; layout `src/_includes/layouts/post.njk` | `/post/<slug>` |
+| Past Events | data: `src/_data/pastEvents.json`, one entry per Past Event, newest first (date, time, title and description per language, image, recording link); listed by the events page | – |
+| Media the pages use (images, PDFs) | `src/media/<Wix folder>/<file>` (Wix's root folder: `src/media/<file>`; Wix stock images: `src/media/wix-stock/`), resized for the web. `wix-export/media-map.csv` maps each file to its Wix URL | `/media/...` |
+| Videos | unlisted on YouTube (@ADHDoTECH), embedded with `{% youtube "<id>", "<title>" %}` | – |
+| Wix page text and layout, as captured | `wix-export/pages/{he,en}/<slug>.md` (links already point at `/media/` and YouTube) | – |
 | Members Area | encrypted with StatiCrypt; the Shared Password is never committed (issue 9) | – |
 | Main menu | `src/_data/nav.js` | – |
 | Header and footer words, email, social links | `src/_data/site.js` | – |
@@ -47,7 +49,7 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | Logo, favicon | `src/assets/` | `/assets/...` |
 | Redirects for removed Wix pages | `redirects` in `firebase.json` | – |
 
-- No videos or files over a few MB in git (GitHub rejects files over 100 MB). Where videos, recordings and the full media backup live is decided in issue 11.
+- No videos or files over a few MB in git (GitHub rejects files over 100 MB). Videos go on YouTube; the backup of the Wix media the site used is in the ADT - Main shared drive, `Marketing/Marketing New/Website/wix-media-backup` (issue 11).
 - Nothing the site uses may point at `wixstatic.com`: copy the file into `src/media/`.
 - Contact and Donate are email links to info@adhdotech.org (`site.js`). Stage 1 has no forms, payments or logins.
 - Removed Wix pages redirect to the home page of their language (`/` or `/en/`), with a 301 in `firebase.json`.

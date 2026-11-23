@@ -4,10 +4,10 @@ lang: he
 source: https://www.adhdotech.org/q-a
 title: "שאלות ותשובות | ADHDoTECH"
 description: "ניתן ליצור קשר עם ADHDoTECH דרך טופס יצירת הקשר באתר או באמצעות דוא\"ל [14]. ADHDoTECH מקדמת שוויון לאנשים עם ADHD [4] ומספקת שירותי מנטורינג, הכשרה וקהילה תומכת [2]"
-og_image: https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png/v1/fit/w_2500,h_1330,al_c/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png
+og_image: /media/logo/copy-of-round-logo.png
 captured: 2026-11-06
 ---
-![Image: q&a adhdotech (section background)](https://static.wixstatic.com/media/5cca89_b75b3a265ef945279555b8b8c3eaa3d8~mv2.png)
+![Image: q&a adhdotech (section background)](/media/pictures/untitled-design.webp)
 
 ### מהו הערך המרכזי שמובילה ADHDoTECH?
 

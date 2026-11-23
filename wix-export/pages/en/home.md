@@ -4,10 +4,10 @@ lang: en
 source: https://www.adhdotech.org/en
 title: "קשב וריכוז | ADHDoTECH – תעשיית ההייטק"
 description: "בקשב-טק אנחנו מובילים שינוי אמיתי בגישה להעסקת אנשים עם הפרעת קשב וריכוז בתעשיית ההייטק. אנו מאמינים שכישרונותיהם הם נכסים ייחודיים לארגונים: יצירתיות פורצת דרך, סקרנות בלתי פוסקת, חוסן נפשי ואמפתיה, גמישות מחשבתית, ויכולת לתפקד בצורה יוצאת דופן בסביבות של אי ודאות ולחץ. היכולות הללו ממקמות אותם בחזית העשייה והחדשנות – בדיוק מה שנדרש כדי להוביל ולהצליח בעולם ההייטק.\n אנחנו כאן כדי לגשר על הפער בין הכישרון לאתגרים של הפרט  ולהוביל לשילוב מוצלח ומשמעותי בתעשייה.\nADHDoTECH"
-og_image: https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png/v1/fit/w_2500,h_1330,al_c/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png
+og_image: /media/logo/copy-of-round-logo.png
 captured: 2026-11-06
 ---
-![Vector image: adhdotech illustration](https://static.wixstatic.com/shapes/5cca89_6e27f3388c564299896f6050130da69e.svg)
+![Vector image: adhdotech illustration](/media/pictures/working-together-adhdotech.svg)
 
 # Leveraging ADHD Employee Capabilities For Organization Success
 
@@ -19,11 +19,9 @@ Want to take your organization to the next level?
 
 [Button: Organization Solutions](https://www.adhdotech.org/en/org-solutions)
 
-[Video: ADT- Mentoring program video #2 — Wix Video app, video id fda54b_d3ac6a07e0814214a5155e73ed680636; play button "Play Video"]
+[Video: ADT Mentoring program video #1 — YouTube Xy4zA1i2DpA](https://www.youtube.com/watch?v=Xy4zA1i2DpA)
 
-![Video poster: ADT- Mentoring program video #2](https://static.wixstatic.com/media/fda54b_d3ac6a07e0814214a5155e73ed680636f001.jpg)
-
-<!-- This video lives in the Wix Video app, not the Media Manager: its direct file URL returns 403, so it has to be downloaded from the Wix dashboard. -->
+<!-- Unlisted on the ADHDoTECH YouTube channel; embed with {% youtube "Xy4zA1i2DpA", "<title>" %}. -->
 
 ## ADHDoTECH Together
 
@@ -63,33 +61,33 @@ Join the organizations that decided to promote ADHD workers
 
 <!-- slideshow comp-m586kdyy: slide 1 of 7 — NVIDIA -->
 
-![Vector image](https://static.wixstatic.com/shapes/781cf8_db954b0a52bc4248a04d042e0af0965d.svg)
+![Vector image](/media/partners/nvidia_logo.svg)
 
 <!-- slideshow comp-m586kdyy: slide 2 of 7 — priority -->
 
-![Vector image: priority](https://static.wixstatic.com/shapes/5cca89_5afc4c6a81f54a0188594311d65b0d8d.svg)
+![Vector image: priority](/media/partners/priority.svg)
 
 <!-- slideshow comp-m586kdyy: slide 3 of 7 — reactor -->
 
-![Image](https://static.wixstatic.com/media/5cca89_11559b681fba45ed8e55e83235270265~mv2.png)
+![Image](/media/partners/reactor.png)
 
 <!-- slideshow comp-m586kdyy: slide 4 of 7 — paybox -->
 
-![Image](https://static.wixstatic.com/media/5cca89_d4f9f4c37b8f4af3a69dd4867578c258~mv2.webp)
+![Image](/media/partners/paybox.webp)
 
 <!-- slideshow comp-m586kdyy: slide 5 of 7 — tlv tech -->
 
 <!-- As published: the English slide shows the "הבית של תמר" logo instead of the TLV Tech logo (fda54b_de51d4d240cf413ba6b2499f4f72a4c3~mv2.jpg on the Hebrew page). -->
 
-![Image](https://static.wixstatic.com/media/5cca89_b4d7869eb3804cda8906e531418c46e8~mv2.png)
+![Image](/media/partners/tamer-house.png)
 
 <!-- slideshow comp-m586kdyy: slide 6 of 7 — הבית של תמר -->
 
-![Image](https://static.wixstatic.com/media/5cca89_b4d7869eb3804cda8906e531418c46e8~mv2.png)
+![Image](/media/partners/tamer-house.png)
 
 <!-- slideshow comp-m586kdyy: slide 7 of 7 — 8200 -->
 
-![Vector image: 8200](https://static.wixstatic.com/shapes/5cca89_65b300c63c674aea9af359c3b82b4190.svg)
+![Vector image: 8200](/media/partners/8200_unit_logo.svg)
 
 ## Make a difference: Join us
 
@@ -99,5 +97,5 @@ If you believe in the ability of people with ADHD to innovate, create, and chang
 
 [Button: For donations](https://mityaalim.org/adhd-donation-landing-page)
 
-![Vector image](https://static.wixstatic.com/shapes/5cca89_03adda677f084f379109f377b1b5bd4d.svg)
+![Vector image](/media/joinus1-01.svg)
 

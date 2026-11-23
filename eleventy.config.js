@@ -41,6 +41,32 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 
+  // A date in the page's language: "13 באוקטובר 2025" / "13 October 2025".
+  // Front-matter dates (date: 2025-10-13) are midnight UTC, so format in UTC.
+  eleventyConfig.addFilter("longDate", (date, lang) =>
+    new Intl.DateTimeFormat(lang === "he" ? "he-IL" : "en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(date)),
+  );
+  eleventyConfig.addFilter("isoDate", (date) => new Date(date).toISOString().slice(0, 10));
+
+  // A YouTube video, e.g. {% youtube "Xy4zA1i2DpA", "ADT Mentoring program video #1" %}.
+  // The site's videos are unlisted on the ADHDoTECH channel; youtube-nocookie.com
+  // sets no cookies until the visitor plays the video.
+  const escapeAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  eleventyConfig.addShortcode("youtube", (id, title) => {
+    if (!/^[\w-]{11}$/.test(id)) throw new Error(`youtube: not a YouTube video id: ${id}`);
+    return (
+      `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" ` +
+      `title="${escapeAttr(title)}" loading="lazy" ` +
+      `allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ` +
+      `referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+    );
+  });
+
   return {
     dir: {
       input: "src",

@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+---
+{#- A blog post: title, author and date, then the post. Its front matter also has
+    `image` (the cover, for the blog list and social sharing) and `excerpt`. -#}
+<article class="post">
+  <header class="post-header">
+    <h1>{{ title }}</h1>
+    <p class="post-meta">
+      {%- if authorImage %}<img src="{{ authorImage }}" alt="" width="32" height="32">{% endif -%}
+      <span>{{ author }}</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | longDate(lang) }}</time>
+    </p>
+  </header>
+  {{ content | safe }}
+</article>

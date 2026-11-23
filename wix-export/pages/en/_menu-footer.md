@@ -6,7 +6,7 @@ captured: 2026-11-06
 ---
 # Header
 
-[![Vector image: ADHDo tech logo](https://static.wixstatic.com/shapes/5cca89_fcb075dd5e22446a91ecd1e64912be4b.svg)](https://www.adhdotech.org/en)
+[![Vector image: ADHDo tech logo](/media/logo/logo-for-sticker-with-text-1.svg)](https://www.adhdotech.org/en)
 
 Unlocking ADHD Talents in High-Tech
 
@@ -34,7 +34,7 @@ Unlocking ADHD Talents in High-Tech
 
 # Footer
 
-![Vector image: adhdotech logo](https://static.wixstatic.com/shapes/5cca89_6f1c3744e619464e89faac09ae681745.svg)
+![Vector image: adhdotech logo](/media/logo/logo-white-01.svg)
 
 ### Join our community
 
@@ -46,13 +46,13 @@ Unlocking ADHD Talents in High-Tech
 
 ### About
 
-- [![Image: Instagram](https://static.wixstatic.com/media/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png)](https://www.instagram.com/adhdotech/)
-- [![Image: Facebook](https://static.wixstatic.com/media/11062b_f4e3e7f537ff4762a1914aa14e3e36b9~mv2.png)](https://www.facebook.com/groups/604119371278871)
-- [![Image: LinkedIn](https://static.wixstatic.com/media/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png)](https://www.linkedin.com/company/adhdotech/)
-- [![Image: Youtube](https://static.wixstatic.com/media/11062b_c67939a99eaf442d95d3f851857ceedf~mv2.png)](https://www.youtube.com/@ADHDoTECH)
-- [![Image: eventbrite-svgrepo-com-01](https://static.wixstatic.com/media/5cca89_c68a2979fabe4c01af147c32d031c81c~mv2.png)](https://www.eventbrite.ie/o/adhdotech-81965760923)
+- [![Image: Instagram](/media/wix-stock/instagram.png)](https://www.instagram.com/adhdotech/)
+- [![Image: Facebook](/media/wix-stock/facebook.png)](https://www.facebook.com/groups/604119371278871)
+- [![Image: LinkedIn](/media/wix-stock/linkedin.png)](https://www.linkedin.com/company/adhdotech/)
+- [![Image: Youtube](/media/wix-stock/youtube.png)](https://www.youtube.com/@ADHDoTECH)
+- [![Image: eventbrite-svgrepo-com-01](/media/eventbrite-svgrepo-com-01.png)](https://www.eventbrite.ie/o/adhdotech-81965760923)
 
-<!-- Social icons, in this order. The "About" heading is plain text here (it links to /about on the Hebrew site). A decorative Wix stock shape sits between the columns: https://static.wixstatic.com/shapes/11062b_cf1d0bb5c6e54c009d95bd44a153b20a.svg -->
+<!-- Social icons, in this order. The "About" heading is plain text here (it links to /about on the Hebrew site). An email icon (a Wix stock shape) sits between the columns: /media/wix-stock/email-icon.svg -->
 
 ### Quick Navigation
 
@@ -68,4 +68,4 @@ Unlocking ADHD Talents in High-Tech
 
 © 2025 by ADHDoTech. All rights reserved.
 
-<!-- The English footer has no accessibility-statement or terms links (the Hebrew one does). A floating "back to top" arrow (https://static.wixstatic.com/shapes/a3c153_8f424995247e4e4b9083564be3aa7c01.svg) appears on every page. -->
+<!-- The English footer has no accessibility-statement or terms links (the Hebrew one does). A floating "back to top" arrow (/media/wix-stock/back-to-top.svg) appears on every page. -->

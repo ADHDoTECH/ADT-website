@@ -4,7 +4,7 @@ lang: en
 source: https://www.adhdotech.org/en/mentoring-program
 title: "Mentoring Program | ADHDoTECH"
 description: ""
-og_image: https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png/v1/fit/w_2500,h_1330,al_c/fda54b_51477f1a157945a1bfe45787c83afd42%7Emv2.png
+og_image: /media/logo/copy-of-round-logo.png
 captured: 2026-11-06
 ---
 ## Our unique Mentoring program for ADHDoers: The path to success in high-tech
@@ -20,9 +20,9 @@ The effectiveness of the program is measured through the program:
 
 At the end of the program, a summary report will be shared with both the mentee and the mentor, and in cases of external funding – also to the program's clients, subject to the mentee's approval.
 
-[Video: Your Video Title — file תכנית מנטורינג (מנטיז).mp4](https://video.wixstatic.com/video/fda54b_76cbb900254d4533ae7a7cc748a6c339/1080p/mp4/file.mp4)
+[Video: The mentoring program — YouTube vLa5k1HJTWc](https://www.youtube.com/watch?v=vLa5k1HJTWc)
 
-![Video poster: Your Video Title](https://static.wixstatic.com/media/fda54b_76cbb900254d4533ae7a7cc748a6c339f001.jpg)
+<!-- Unlisted on the ADHDoTECH YouTube channel; embed with {% youtube "vLa5k1HJTWc", "<title>" %}. -->
 
 ### So far, the three cycles of the program have improved on average:
 
@@ -61,7 +61,7 @@ During the program, you will undergo a comprehensive personal mapping of your cu
 
 What the mentees say:
 
-[![Image: 1734979882423.jpeg](https://static.wixstatic.com/media/5cca89_7fa0466f47d845f985dd63f93adaacab~mv2.jpeg)](https://www.linkedin.com/in/hallel-levi-qa-web/)
+[![Image: 1734979882423.jpeg](/media/pictures/1734979882423.jpeg)](https://www.linkedin.com/in/hallel-levi-qa-web/)
 
 > "This journey was not easy. It involved a lot of self-work, reflection, and dealing with challenges that I thought would remain constant, but together with the mentor who became a friend and with the help of the structured process of the program, we were able to identify the places where I needed to improve... Today I feel equipped with the tools and confidence to deal with day-to-day challenges" –
 > (Hillel Levy, Menti)
@@ -70,7 +70,7 @@ What the mentees say:
 
 What Our Mentee say:
 
-[![Image: Copy of round logo.png](https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42~mv2.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
+[![Image: Copy of round logo.png](/media/logo/copy-of-round-logo.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
 
 > "The connection with Anat, for me, was the most significant part. It was the first time I was able to talk about the difficulties as a woman with ADHD in a predominantly neurotypical male world and receive support, external compassion, and learning to have compassion for myself and to hear from her and learn from her about ways of coping in situations similar to mine. Thank you to Anat (Inbar, Mentee)."
 
@@ -78,7 +78,7 @@ What Our Mentee say:
 
 What our Mentee say:
 
-[![Image: Anonymous Mentee](https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42~mv2.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
+[![Image: Anonymous Mentee](/media/logo/copy-of-round-logo.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
 
 > "Thanks to my attentive mentor who simply saw me completely, I achieved the goal of improving my habits and behavior in all areas of life, and the change in daily habits affected my career behavior" (Nitzan, mentee)
 
@@ -102,7 +102,7 @@ The program is managed and supervised by professionals who themselves successful
 
 What our Mentors say:
 
-[![Image: Gil Mentor](https://static.wixstatic.com/media/5cca89_2e321ea26b2f425a9aa5cc87650a799b~mv2.jpeg)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
+[![Image: Gil Mentor](/media/pictures/1706985248460.jpeg)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
 
 > "At the end of the process, we looked at the entry versus exit questionnaire - improvement in almost all indicators... I look back and it was a long journey that he went through and he didn't notice for a moment - and suddenly it hit him, that it was him - that he did it - it was amazing"
 
@@ -112,7 +112,7 @@ What our Mentors say:
 
 What our Mentors say:
 
-[![Image: Copy of round logo.png](https://static.wixstatic.com/media/fda54b_51477f1a157945a1bfe45787c83afd42~mv2.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
+[![Image: Copy of round logo.png](/media/logo/copy-of-round-logo.png)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
 
 > "Every conversation is deep and meaningful. Helping my mentees deal with challenges also makes me look inward and improve my own habits. I feel like when I give of myself, I also grow. The structure of the program and the honest conversations make this experience amazing." -
 > (Paula Lukasz, Mentor)
@@ -121,7 +121,7 @@ What our Mentors say:
 
 What our Mentors say:
 
-[![Image: IMG_3205_edited.jpg](https://static.wixstatic.com/media/fda54b_2a72456acd724bd4a4d128cd450f98a5~mv2.jpg)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
+[![Image: IMG_3205_edited.jpg](/media/people/img_3205_edited.jpg)](https://www.linkedin.com/in/gil-pantofaro-b003284/)
 
 > "Seeing my mentee progress is incredibly rewarding. In each session, I also learn important lessons in time management and organization. I love sharing examples from my own experience, and I see how my guidance makes a real difference. This program advances both the mentor and the mentee!" (Rachel Ben-Zvi, Mentor)
 

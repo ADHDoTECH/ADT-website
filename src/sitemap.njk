@@ -4,10 +4,11 @@ layout: false
 eleventyExcludeFromCollections: true
 ---
 {#- The sitemap of the new site, for search engines: every page in both languages,
-    each with its counterpart in the other language. -#}
+    each with its counterpart in the other language. The Members Area is left out. -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {%- for p in collections.all %}
+{%- if not p.data.membersArea %}
 {%- set plang = "en" if p.url.startsWith("/en/") else "he" %}
 {%- set other = p.url | counterpart(plang, collections.all) %}
   <url>
@@ -17,5 +18,6 @@ eleventyExcludeFromCollections: true
     <xhtml:link rel="alternate" hreflang="{{ 'he' if plang == 'en' else 'en' }}" href="{{ site.url }}{{ other | encodeUrl }}"/>
     {%- endif %}
   </url>
+{%- endif %}
 {%- endfor %}
 </urlset>

@@ -3,7 +3,11 @@
 // extension (`cleanUrls` in firebase.json), so URLs keep the Wix shape:
 // `/about`, `/post/<slug>`, `/en/about`.
 
-export default function (eleventyConfig) {
+import fs from "node:fs";
+import { readPassword, readPages, hashPassword, lockPage } from "./members-area.js";
+import site from "./src/_data/site.js";
+
+export default async function (eleventyConfig) {
   // Copied to the output as they are.
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/media");
@@ -92,6 +96,40 @@ export default function (eleventyConfig) {
       `allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ` +
       `referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
     );
+  });
+
+  // The Members Area (members-area.js): its pages' sources are encrypted in members-area/.
+  // They are decrypted here and built like any other page, then each built page is encrypted
+  // with StatiCrypt behind a password form. A build without the Shared Password fails,
+  // so a Members Area page is never deployed open; `npm start` just leaves them out.
+  const isBuild = (process.env.ELEVENTY_RUN_MODE || "build") === "build";
+  const password = readPassword();
+  if (!password && isBuild) {
+    throw new Error(
+      "No Shared Password: set SHARED_PASSWORD or put it in .shared-password (see CLAUDE.md, Members Area).",
+    );
+  }
+  if (!password) console.warn("[members-area] No Shared Password here: the Members Area pages are left out.");
+  const membersPages = password ? await readPages(password) : [];
+  for (const p of membersPages) {
+    eleventyConfig.addTemplate(p.path, p.content, { membersArea: true });
+  }
+
+  eleventyConfig.on("eleventy.after", async ({ results }) => {
+    if (!membersPages.length) return;
+    const key = await hashPassword(password);
+    for (const p of membersPages) {
+      const result = results.find((r) => r.inputPath.replace(/^\.\//, "") === `src/${p.path}`);
+      if (!result) {
+        if (isBuild) throw new Error(`[members-area] ${p.path} was not built, so it could not be encrypted.`);
+        continue; // an incremental rebuild in `npm start` that did not touch this page
+      }
+      const lang = p.path.startsWith("en/") ? "en" : "he";
+      const title = (p.content.match(/^title:\s*"?(.*?)"?\s*$/m) || [])[1] || site.name;
+      const locked = await lockPage(result.content, key, { title, ...site[lang].membersArea });
+      fs.writeFileSync(result.outputPath, locked);
+    }
+    console.log(`[members-area] Encrypted ${membersPages.length} page(s) with StatiCrypt.`);
   });
 
   return {

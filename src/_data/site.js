@@ -73,6 +73,19 @@ export default {
     readMore: "להמשך קריאה",
     minutesToRead: "דקות קריאה",
     recording: "צפייה בהקלטה",
+    // The password form of the Members Area pages (members-area.js).
+    membersArea: {
+      instructions: "הדף הזה מיועד לחברי ADHDoTECH. הקלידו את הסיסמה המשותפת כדי לפתוח אותו.",
+      passwordLabel: "סיסמה",
+      showPassword: "הצגת הסיסמה",
+      remember: "לזכור אותי במכשיר הזה",
+      wrongPassword: "הסיסמה לא נכונה. נסו שוב.",
+      open: "כניסה",
+      help: "אין לכם את הסיסמה?",
+      helpLink: "כתבו לנו",
+      helpHref: mailto("סיסמה לאזור החברים - אתר ADHDoTECH"),
+      noscript: "כדי לפתוח את הדף הזה צריך להפעיל JavaScript בדפדפן.",
+    },
   },
 
   en: {
@@ -117,5 +130,17 @@ export default {
     readMore: "Read more",
     minutesToRead: "min read",
     recording: "Watch the recording",
+    membersArea: {
+      instructions: "This page is for ADHDoTECH members. Type the shared password to open it.",
+      passwordLabel: "Password",
+      showPassword: "Show the password",
+      remember: "Remember me on this device",
+      wrongPassword: "That password is not right. Try again.",
+      open: "Open",
+      help: "Don't have the password?",
+      helpLink: "Write to us",
+      helpHref: mailto("Members Area password - ADHDoTECH website"),
+      noscript: "Turn on JavaScript in your browser to open this page.",
+    },
   },
 };

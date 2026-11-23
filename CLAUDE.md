@@ -10,7 +10,7 @@ The public website of ADHDoTECH (www.adhdotech.org), in Hebrew and English. A st
 
 ```bash
 npm install          # once
-npm run build        # clean build into _site/
+npm run build        # clean build into _site/ (needs the Shared Password, see Members Area)
 npm start            # Eleventy dev server with live reload, http://localhost:8080
 npm run preview      # build, then serve _site/ exactly as Firebase does (clean URLs, redirects, 404), http://localhost:5050
 npm run deploy       # build, then firebase deploy --only hosting --project adt-website-28182
@@ -45,7 +45,7 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | Media the pages use (images, PDFs) | `src/media/<Wix folder>/<file>` (Wix's root folder: `src/media/<file>`; Wix stock images: `src/media/wix-stock/`), resized for the web. `wix-export/media-map.csv` maps each file to its Wix URL | `/media/...` |
 | Videos | unlisted on YouTube (@ADHDoTECH), embedded with `{% youtube "<id>", "<title>" %}` | – |
 | Wix page text and layout, as captured | `wix-export/pages/{he,en}/<slug>.md` (links already point at `/media/` and YouTube) | – |
-| Members Area | encrypted with StatiCrypt; the Shared Password is never committed (issue 9) | – |
+| Members Area pages (the Mentor Kit) | `members-area/<path>.md.enc`, encrypted, at the same `<path>` as under `src/`; see Members Area below | `/about-1`, `/en/about-1` |
 | Main menu | `src/_data/nav.js` | – |
 | Header and footer words, email, social links | `src/_data/site.js` | – |
 | Shared layout (header, menu, language switch, footer) | `src/_includes/layouts/base.njk` | – |
@@ -58,7 +58,20 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 - Nothing the site uses may point at `wixstatic.com`: copy the file into `src/media/`.
 - Contact and Donate are email links to info@adhdotech.org (`site.js`). Stage 1 has no forms, payments or logins.
 - Removed Wix pages redirect to the home page of their language (`/` or `/en/`), with a 301 in `firebase.json`.
-- The menu's Mentor Kit (`/about-1`) has no page until the Members Area is built (issue 9).
+
+## Members Area
+
+The Mentor Kit (`/about-1`, `/en/about-1`) opens only with the Shared Password (issue 9). The graduates' page Wix had (`/mentor-info`) was dropped and redirects home. `members-area.js` does it all:
+
+- **The repo is public**, so the pages' source is encrypted too: `members-area/<path>.md.enc`. Never commit Members Area text in plain text, here or anywhere else (`wix-export/`, issues, commit messages). Plain-text working copies `members-area/**/*.md` are git-ignored.
+- **The Shared Password** is read from the environment variable `SHARED_PASSWORD` or the git-ignored file `.shared-password` on this machine. Never commit it or write it in an issue or chat. David keeps it; it can't be recovered from the repo. Without it `npm run build` (and so preview and deploy) fails, and `npm start` leaves the Members Area out.
+- **The build** decrypts the sources in memory, builds them with the layout like any page (`membersArea` is set: `noindex`, left out of the sitemap), then encrypts each built page with StatiCrypt behind a password form (words in `site.js`, `membersArea`). "Remember me" keeps a member signed in on that device until the password changes; it also opens the other language.
+- **To edit:** `npm run members:open` (writes the plain-text working copies), edit `members-area/<path>.md`, `npm run members:seal` (re-encrypts and deletes the working copies), then preview, deploy, and commit the `.enc` files. The build stops if a working copy has unsealed changes.
+- **To add a page:** write `members-area/<path>.md` like any page (front matter and all), then seal.
+- **To change the Shared Password:** `npm run members:password` asks for the new one twice, re-encrypts the sources with it and saves it in `.shared-password`. Then deploy and commit. Members are asked for the new password once.
+- `.staticrypt.json` holds the StatiCrypt salt. It is not secret; keep it as it is, or every member's "remember me" ends.
+- Images the Members Area uses (`src/media/mentor-kit/`) are ordinary public files: nothing private goes there.
+- **To check:** `npm run preview`, open `/about-1`, and type the password (David types the real one; Claude may check with a throwaway test password on localhost only).
 
 ## Look
 

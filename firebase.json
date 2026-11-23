@@ -109,6 +109,16 @@
         "type": 301
       },
       {
+        "source": "/mentor-info",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/en/mentor-info",
+        "destination": "/en/",
+        "type": 301
+      },
+      {
         "source": "/members-area/**",
         "destination": "/",
         "type": 301

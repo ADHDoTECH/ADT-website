@@ -93,3 +93,23 @@
 {%- for s in list %}<li><strong>{{ s.value }}</strong> <span>{{ s.text }}</span></li>{% endfor -%}
 </ul>
 {%- endmacro %}
+
+{#- The Mentor Kit's milestones: number, title, image, links [{label, href}]. -#}
+{% macro milestones(list) -%}
+<ol class="milestones">
+{%- for m in list %}<li class="milestone">
+{%- if m.image %}<img src="{{ m.image }}" alt="" loading="lazy" width="120" height="120">{% endif -%}
+<p class="milestone-number">{{ m.number }}</p><h3>{{ m.title }}</h3>
+{%- if m.links %}<ul class="milestone-links">{% for l in m.links %}<li><a href="{{ l.href }}" rel="noopener">{{ l.label }}</a></li>{% endfor %}</ul>{% endif -%}
+</li>{% endfor -%}
+</ol>
+{%- endmacro %}
+
+{#- A program's weeks from start to finish: start, finish, and weeks [{label, dates}]. -#}
+{% macro roadmap(start, weeks, finish) -%}
+<ol class="roadmap">
+<li class="roadmap-end">{{ start }}</li>
+{%- for w in weeks %}<li><strong>{{ w.label }}</strong> <span>{{ w.dates }}</span></li>{% endfor -%}
+<li class="roadmap-end">{{ finish }}</li>
+</ol>
+{%- endmacro %}

@@ -13,7 +13,7 @@ An event ADHDoTECH has already held (a lecture, workshop or meetup), shown on th
 _Avoid_: session, event page, webinar
 
 **Members Area**:
-The pages only ADHDoTECH members may read, opened with the Shared Password: the Mentor Kit and the content for program graduates.
+The pages only ADHDoTECH members may read, opened with the Shared Password. In Stage 1 that is the Mentor Kit.
 _Avoid_: member portal, private pages, login area
 
 **Mentor Kit**:

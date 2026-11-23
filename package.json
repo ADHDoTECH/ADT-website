@@ -8,12 +8,16 @@
     "build": "npm run clean && eleventy",
     "start": "eleventy --serve",
     "preview": "npm run build && firebase serve --only hosting --project adt-website-28182 --port 5050",
-    "deploy": "npm run build && firebase deploy --only hosting --project adt-website-28182"
+    "deploy": "npm run build && firebase deploy --only hosting --project adt-website-28182",
+    "members:open": "node members-area.js open",
+    "members:seal": "node members-area.js seal",
+    "members:password": "node members-area.js password"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8"
+    "@11ty/eleventy": "^3.1.8",
+    "staticrypt": "^3.5.4"
   }
 }

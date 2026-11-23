@@ -1,7 +1,9 @@
 {#- The one shared layout: header (logo, menu, language switch), page content, footer.
     `lang` is "he" for pages under src/ and "en" for pages under src/en/.
     Front matter a page may set: `title` (shown as "<title> | ADHDoTECH"), `seoTitle` (the
-    whole <title> instead), `description`, and `image` (the social share image). -#}
+    whole <title> instead), `description`, and `image` (the social share image).
+    `membersArea` is set by the build for the Members Area pages (members-area.js): they are
+    kept out of search engines, and their content is marked for the password form. -#}
 {%- set t = site[lang] -%}
 {%- set otherLang = "en" if lang == "he" else "he" -%}
 {%- set translationUrl = page.url | counterpart(lang, collections.all) -%}
@@ -14,6 +16,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ fullTitle }}</title>
+  {%- if membersArea %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   {%- if description %}
   <meta name="description" content="{{ description }}">
   {%- endif %}
@@ -70,7 +75,9 @@
   </header>
 
   <main id="main" class="wrap site-main" tabindex="-1">
+    {%- if membersArea %}<!-- members-area:content -->{% endif %}
     {{ content | safe }}
+    {%- if membersArea %}<!-- /members-area:content -->{% endif %}
   </main>
 
   <footer class="site-footer">

@@ -16,7 +16,7 @@ team:
     linkedin: https://www.linkedin.com/in/shani-azar
   - name: יואב קדר
     role: מנהל אימפקט ארגוני (B2B)
-    image: /media/logo/copy-of-round-logo.png
+    image: /media/people/yoav-kedar.jpg
     linkedin: https://www.linkedin.com/in/yoav-kedar/
 board:
   - name: אלון שחק

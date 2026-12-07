@@ -69,6 +69,12 @@ export default async function (eleventyConfig) {
     return url + "?v=" + hash.slice(0, 8);
   });
 
+  // A file's size for a download link: "/media/pdf/x.pdf" -> "2.1 MB" (or "480 KB").
+  eleventyConfig.addFilter("fileSize", (url) => {
+    const bytes = fs.statSync("src" + url).size;
+    return bytes < 1e6 ? `${Math.round(bytes / 1e3)} KB` : `${(bytes / 1e6).toFixed(1)} MB`;
+  });
+
   // The blog posts of each language, newest first: src/post/ (Hebrew) and src/en/post/ (English).
   // An English post has the same file name as its Hebrew post, so the two pair up by URL.
   const byDateDesc = (a, b) => b.date - a.date;

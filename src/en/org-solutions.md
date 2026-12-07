@@ -6,14 +6,17 @@ services:
     image: /media/pictures/cfde7ae5-98ef-4335-aed9-6dc024367da7_1_105_c_edited.jpg
     text: In our introductory lecture, David, the founder of ADHDoTECH, shares his personal story of ADHD in high-tech and presents the unique opportunities and challenges faced by employees and managers with ADHD in the high-tech industry. The lecture is intended for all employees and aims to raise awareness and drive an open and accessible dialogue within the organization.
     button: { label: Introductory lecture, href: "https://forms.monday.com/forms/b2cd7b3d2924cd358873d5edbe659300?r=euc1" }
+    brochure: { label: "Brochure (PDF, in Hebrew)", href: /media/pdf/lecture-onepager-he.pdf }
   - title: Organizational mapping
     image: /media/pictures/090aec49-fa98-4dbc-8242-cf4c4c08e6a7.jpeg
     text: An anonymous and comprehensive survey that combines personal interviews and surveys of managers and employees, to map the impact of ADHD in the organization. An in-depth organizational report summarizes data on the challenge and current managerial practices, and provides a customized action plan to realize potential and build a supportive environment.
     button: { label: Organizational mapping, href: "https://forms.monday.com/forms/3fb8671a109e28381f6932c6a1b648a4?r=euc1" }
+    brochure: { label: "Brochure (PDF)", href: /media/pdf/org-mapping-en.pdf }
   - title: Manager training
     image: /media/pictures/db1a43b5-3769-4efd-a7e7-92853f4edd1b_1_105_c_edited_edited_edited.jpg
     text: A practical training workshop for managers who want to learn the tools for effectively managing employees with ADHD. Managers receive practical tools for dealing with daily challenges, saving management time and reducing stress in the work environment – all with the goal of creating a supportive and enabling work environment that brings out the potential of employees.
     button: { label: Manager training, href: "https://forms.monday.com/forms/3fb8671a109e28381f6932c6a1b648a4?r=euc1" }
+    brochure: { label: "Brochure (PDF)", href: /media/pdf/managers-training-en.pdf }
   - title: 1:1 mentoring for employees
     image: /media/pictures/img-20240819-wa0010.jpg
     text: A personalized mentoring program that includes 10 sessions over three months with industry mentors. The program focuses on practical work to address professional challenges and develop the tools to realize employees' superpowers. Data shows a dramatic improvement in participants' effectiveness, focus and ability to express themselves at their best.
@@ -52,6 +55,8 @@ Join ADHDoTECH and discover how our solutions can turn challenges into opportuni
 Each service below addresses the unique needs of organizations and their employees with ADHD, and contributes to building a supportive and effective work environment.
 
 {{ cards(services) }}
+
+Want to share our services with your organization? [All our brochures to download](/en/onpager)
 
 ## What our clients say
 

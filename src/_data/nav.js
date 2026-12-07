@@ -1,6 +1,7 @@
 // The main menu, per language, in the Wix site's order (www.adhdotech.org, 2026-11-06).
 // Paths keep the Wix paths. The English labels were relabelled in
 // https://github.com/ADHDoTECH/ADT-website/issues/7 (Mentor Kit, Recent Lectures, In the Press).
+// "More info" (/onpager) became "דפי מידע" / "Brochures" on 2026-12-07.
 // The Mentor Kit (/about-1) is in the Members Area, behind the Shared Password:
 // https://github.com/ADHDoTECH/ADT-website/issues/9
 
@@ -19,7 +20,7 @@ export default {
       children: [{ label: "הרצאות אחרונות", href: "/events-recording" }],
     },
     { label: "כתבו עלינו בעיתונות", href: "/s-projects-side-by-side" },
-    { label: "מידע נוסף על השירותים", href: "/onpager" },
+    { label: "דפי מידע", href: "/onpager" },
     { label: "Blog", href: "/blog" },
   ],
 
@@ -37,7 +38,7 @@ export default {
       children: [{ label: "Recent Lectures", href: "/en/events-recording" }],
     },
     { label: "In the Press", href: "/en/s-projects-side-by-side" },
-    { label: "More info", href: "/en/onpager" },
+    { label: "Brochures", href: "/en/onpager" },
     { label: "Blog", href: "/en/blog" },
   ],
 };

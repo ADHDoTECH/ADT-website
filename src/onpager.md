@@ -1,31 +1,53 @@
 ---
-title: מידע נוסף על השירותים
-description: "דפי מידע להורדה על השירותים של ADHDoTECH: סדנת מנהלים, הרצאת מבוא, מיפוי ADHD ארגוני, תוכנית המנטורינג ודוח ה-ESG שלה."
-documents:
-  - { title: סדנת מנהלים, file: /media/pdf/managers-training-he.pdf, label: "להורדה (PDF)" }
-  - { title: הרצאת מבוא, file: /media/pdf/lecture-onepager-he.pdf, label: "להורדה (PDF)" }
-  - { title: מידע כללי, file: /media/pdf/adhdotech-onepager-he.pdf, label: "להורדה (PDF)" }
-  - { title: מיפוי ADHD ארגוני, file: /media/pdf/org-mapping-he.pdf, label: "להורדה (PDF)" }
-  - { title: "דוח ביצועים ESG – תוכנית המנטורינג", file: /media/pdf/esg-report-2023-2024-en.pdf, label: "להורדה (PDF)", note: "(באנגלית)" }
-  - { title: מידע למנטור, file: /media/pdf/mentor-onepager-he.pdf, label: "להורדה (PDF)" }
-  - { title: מידע למנטי, file: /media/pdf/mentee-onepager-he.pdf, label: "להורדה (PDF)" }
-sheets:
-  - /media/pdf/adt-general-one-pager-1.jpg
-  - /media/pdf/adt-general-one-pager-2.jpg
-  - /media/pdf/intro-lecture-he.webp
-  - /media/pdf/org-mapping-serv-onepage-heb.jpg
-  - /media/pdf/mentoring-prog-mentor-eng.jpg
-  - /media/pdf/mentoring-prog-mentee-eng.jpg
-  - /media/pdf/adt-mentor-one-pager.jpg
-  - /media/pdf/adt-mentee-one-pager.jpg
-  - /media/pdf/managers-training-he-2.webp
-  - /media/pdf/managers-training-he-1.webp
+title: דפי מידע להורדה
+description: "דפי מידע להורדה על השירותים של ADHDoTECH: לארגונים (מידע כללי, הרצאת מבוא, סדנת מנהלים, מיפוי ADHD ארגוני) ועל תוכנית המנטורינג (למנטיז, למנטורים ודוח ה-ESG)."
+organizations:
+  - title: מידע כללי
+    text: מי אנחנו ומה אנחנו מציעים לארגונים, לעובדים ולמנהלים.
+    file: /media/pdf/adhdotech-onepager-he.pdf
+    image: /media/pdf/previews/adhdotech-onepager-he.webp
+  - title: הרצאת מבוא
+    text: הרצאה של שעה לכל העובדים על הפרעת קשב בהייטק, האתגרים והכוחות שהיא מביאה.
+    file: /media/pdf/lecture-onepager-he.pdf
+    image: /media/pdf/previews/lecture-onepager-he.webp
+  - title: סדנת מנהלים
+    text: סדנה מעשית למנהלים, עם כלים לניהול אפקטיבי של עובדים עם הפרעת קשב.
+    file: /media/pdf/managers-training-he.pdf
+    image: /media/pdf/previews/managers-training-he.webp
+  - title: מיפוי ADHD ארגוני
+    text: סקר אנונימי של עובדים ומנהלים, ודוח עם תוכנית פעולה לארגון.
+    file: /media/pdf/org-mapping-he.pdf
+    image: /media/pdf/previews/org-mapping-he.webp
+mentoring:
+  - title: מידע למנטיז
+    text: "למי שרוצה להצטרף לתוכנית: מה מקבלים ואיך זה עובד."
+    file: /media/pdf/mentee-onepager-he.pdf
+    image: /media/pdf/previews/mentee-onepager-he.webp
+  - title: מידע למנטורים
+    text: למי שרוצה ללוות עובדים עם הפרעת קשב בהייטק כמנטור.
+    file: /media/pdf/mentor-onepager-he.pdf
+    image: /media/pdf/previews/mentor-onepager-he.webp
+  - title: "דוח ESG: תוצאות התוכנית"
+    text: התוצאות של התוכנית בשנים 2023–2024, בשפת ה-ESG, לארגונים ולשותפים.
+    file: /media/pdf/esg-report-2023-2024-en.pdf
+    image: /media/pdf/previews/esg-report-2023-2024-en.webp
+    note: (באנגלית)
 ---
-{% from "components.njk" import docs, gallery %}
+{% from "components.njk" import brochures %}
 # דפי מידע להורדה
 
-{{ docs(documents) }}
+דפי המידע שלנו על השירותים לארגונים ועל תוכנית המנטורינג. אפשר להוריד אותם ולשתף עם הצוות או עם מי שמחליט בארגון.
 
-## דפי המידע שלנו
+## לארגונים
 
-{{ gallery(sheets, "דף מידע של ADHDoTECH", "sheets") }}
+{{ brochures(organizations, "להורדה") }}
+
+לכל השירותים: [שירותים לארגונים](/org-solutions)
+
+## תוכנית המנטורינג
+
+{{ brochures(mentoring, "להורדה") }}
+
+לפרטים ולהרשמה: [תוכנית המנטורינג](/mentoring-program)
+
+שאלות? כתבו לנו: [{{ site.email }}](mailto:{{ site.email }})

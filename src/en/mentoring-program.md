@@ -80,6 +80,8 @@ During the program, you will go through a comprehensive personal mapping of your
 
 {% button "Mentee registration", "https://forms.monday.com/forms/0b71aea8c58ec66cf661b91019984716?r=euc1&text_mkqfnyg2=mentee" %}
 
+[Brochure for mentees (PDF)](/media/pdf/mentee-onepager-en.pdf)
+
 </section>
 
 ### What our mentees say
@@ -103,6 +105,8 @@ The mentors in our program are high-tech professionals with personal experience 
 The program is managed and supervised by professionals who themselves successfully live with ADHD and know the high-tech world well.
 
 {% button "Mentor registration", "https://forms.monday.com/forms/db958ba3bdd107e938fd6812f2c318b7?r=euc1&mentor_mkqfnyg2=Mentor" %}
+
+[Brochure for mentors (PDF)](/media/pdf/mentor-onepager-en.pdf)
 
 </section>
 

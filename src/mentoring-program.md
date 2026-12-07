@@ -78,6 +78,8 @@ faq: ["שאלות נפוצות"]
 
 {% button "הירשמו לתכנית כמנטיז", "https://forms.monday.com/forms/0b71aea8c58ec66cf661b91019984716?r=euc1&text_mkqfnyg2=mentee" %}
 
+[דף מידע למנטיז (PDF)](/media/pdf/mentee-onepager-he.pdf)
+
 </section>
 
 ### מה המנטיז מספרים
@@ -101,6 +103,8 @@ faq: ["שאלות נפוצות"]
 התוכנית מנוהלת ומפוקחת על ידי אנשי מקצוע שגם הם בעצמם מתמודדים בהצלחה עם הפרעת קשב, ומכירים את עולם ההייטק מקרוב.
 
 {% button "הירשמו כמנטורים", "https://forms.monday.com/forms/db958ba3bdd107e938fd6812f2c318b7?r=euc1&mentor_mkqfnyg2=Mentor" %}
+
+[דף מידע למנטורים (PDF)](/media/pdf/mentor-onepager-he.pdf)
 
 </section>
 

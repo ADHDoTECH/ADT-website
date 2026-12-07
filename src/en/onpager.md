@@ -1,31 +1,53 @@
 ---
-title: More info
-description: "Brochures to download about ADHDoTECH's services: the management workshop, the introductory lecture, organizational ADHD mapping, the mentoring program and its ESG report."
-documents:
-  - { title: Effective management workshop, file: /media/pdf/managers-training-en.pdf, label: "Download (PDF)" }
-  - { title: Introductory lecture for organizations, file: /media/pdf/intro-lecture-he.pdf, label: "Download (PDF)", note: "(in Hebrew)" }
-  - { title: General information, file: /media/pdf/adhdotech-onepager-en.pdf, label: "Download (PDF)" }
-  - { title: Organizational ADHD mapping, file: /media/pdf/org-mapping-en.pdf, label: "Download (PDF)" }
-  - { title: "Mentoring program performance: ESG report", file: /media/pdf/esg-report-2023-2024-en.pdf, label: "Download (PDF)" }
-  - { title: Information for mentors, file: /media/pdf/mentor-onepager-en.pdf, label: "Download (PDF)" }
-  - { title: Information for mentees, file: /media/pdf/mentee-onepager-en.pdf, label: "Download (PDF)" }
-sheets:
-  - /media/pdf/adt-general-one-pager-1.jpg
-  - /media/pdf/adt-general-one-pager-2.jpg
-  - /media/pdf/intro-lecture-he.webp
-  - /media/pdf/org-mapping-serv-onepage-heb.jpg
-  - /media/pdf/mentoring-prog-mentor-eng.jpg
-  - /media/pdf/mentoring-prog-mentee-eng.jpg
-  - /media/pdf/adt-mentor-one-pager.jpg
-  - /media/pdf/adt-mentee-one-pager.jpg
-  - /media/pdf/managers-training-he-2.webp
-  - /media/pdf/managers-training-he-1.webp
+title: Brochures
+description: "Brochures to download about ADHDoTECH's services: for organizations (general information, the introductory lecture, the management workshop, organizational ADHD mapping) and the mentoring program (for mentees, for mentors, and its ESG report)."
+organizations:
+  - title: General information
+    text: Who we are and what we offer organizations, employees and managers.
+    file: /media/pdf/adhdotech-onepager-en.pdf
+    image: /media/pdf/previews/adhdotech-onepager-en.webp
+  - title: Introductory lecture
+    text: A one-hour lecture for all employees on ADHD in high-tech, its challenges and its strengths.
+    file: /media/pdf/lecture-onepager-he.pdf
+    image: /media/pdf/previews/lecture-onepager-he.webp
+    note: (in Hebrew)
+  - title: Management workshop
+    text: A practical workshop that gives managers tools to manage employees with ADHD effectively.
+    file: /media/pdf/managers-training-en.pdf
+    image: /media/pdf/previews/managers-training-en.webp
+  - title: Organizational ADHD mapping
+    text: An anonymous survey of employees and managers, and a report with an action plan for your organization.
+    file: /media/pdf/org-mapping-en.pdf
+    image: /media/pdf/previews/org-mapping-en.webp
+mentoring:
+  - title: For mentees
+    text: "For anyone who wants to join the program: what you get and how it works."
+    file: /media/pdf/mentee-onepager-en.pdf
+    image: /media/pdf/previews/mentee-onepager-en.webp
+  - title: For mentors
+    text: For anyone who wants to mentor employees with ADHD in high-tech.
+    file: /media/pdf/mentor-onepager-en.pdf
+    image: /media/pdf/previews/mentor-onepager-en.webp
+  - title: "ESG report: the program's results"
+    text: The program's results in 2023–2024, in ESG terms, for organizations and partners.
+    file: /media/pdf/esg-report-2023-2024-en.pdf
+    image: /media/pdf/previews/esg-report-2023-2024-en.webp
 ---
-{% from "components.njk" import docs, gallery %}
-# Resources and brochures to download
+{% from "components.njk" import brochures %}
+# Brochures to download
 
-{{ docs(documents) }}
+Our brochures on our services for organizations and on the mentoring program. Download them and share them with your team or with whoever decides in your organization.
 
-## Our information sheets
+## For organizations
 
-{{ gallery(sheets, "An ADHDoTECH information sheet", "sheets") }}
+{{ brochures(organizations, "Download") }}
+
+All our services: [Services for organizations](/en/org-solutions)
+
+## Mentoring program
+
+{{ brochures(mentoring, "Download") }}
+
+Details and registration: [Mentoring program](/en/mentoring-program)
+
+Questions? Write to us: [{{ site.email }}](mailto:{{ site.email }})

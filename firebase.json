@@ -14,6 +14,11 @@
         "type": 301
       },
       {
+        "source": "/media/pdf/intro-lecture-he.pdf",
+        "destination": "/media/pdf/lecture-onepager-he.pdf",
+        "type": 301
+      },
+      {
         "source": "/event-details/hrzt-wqtwbri-nsym-m-hprt-qsb-wpltnwt-ytr-hm-ys-dbr-kzh-bkll-dr-rwyt-grwmbrg-wrdy",
         "destination": "/blank-1#hrzt-wqtwbri-nsym-m-hprt-qsb-wpltnwt-ytr-hm-ys-dbr-kzh-bkll-dr-rwyt-grwmbrg-wrdy",
         "type": 301

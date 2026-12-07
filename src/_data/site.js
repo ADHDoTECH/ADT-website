@@ -45,8 +45,11 @@ export default {
     foundingDate: "2022", // the start of activity
     logo: "/media/logo/copy-of-round-logo.png",
     founder: { he: "דודי צור", en: "David Tsur", sameAs: "https://www.linkedin.com/in/davidtsur/" },
-    // Profiles beyond the social links in the footer, such as GuideStar (and Wikidata, issue 21).
-    sameAs: ["https://www.guidestar.org.il/organization/580815967"],
+    // Profiles beyond the social links in the footer: GuideStar and Wikidata (issue 21).
+    sameAs: [
+      "https://www.guidestar.org.il/organization/580815967",
+      "https://www.wikidata.org/wiki/Q142407818",
+    ],
     description: {
       he: "ADHDoTECH (קשב-טק, ע״ר 580815967) היא עמותה ישראלית שפועלת מאז 2022 למען אנשים עם הפרעת קשב וריכוז (ADHD) בהייטק: תוכנית מנטורינג שבה אנשי הייטק עם ADHD מלווים מנטיז, קהילה ומפגשים, והרצאות, הכשרות למנהלים ושירותים לארגונים. היא פועלת בכל הארץ, בזום ופנים אל פנים.",
       en: "ADHDoTECH (Hebrew: קשב-טק, Israeli nonprofit no. 580815967) is an Israeli nonprofit, active since 2022, for people with ADHD in high-tech: a mentoring program in which tech professionals with ADHD mentor mentees, a community with meetups, and lectures, manager training and services for organizations. It works across Israel, on Zoom and in person.",

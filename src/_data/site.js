@@ -46,7 +46,7 @@ export default {
     // The cookie banner: Google Analytics and Google Ads load only after "accept".
     cookies: {
       label: "הסכמה לעוגיות",
-      text: "אנחנו משתמשים בעוגיות של Google Analytics ו-Google Ads כדי להבין איך משתמשים באתר ולמדוד את הפרסום שלנו. הן נשמרות רק אם תאשרו.",
+      text: "אנחנו משתמשים בעוגיות של Google Analytics ו-Google Ads כדי להבין איך משתמשים באתר ולמדוד את הפרסום שלנו. הן נשמרות רק אם תאשרו. האתר עצמו לא שומר פרטים אישיים כמו שם או כתובת אימייל.",
       accept: "אישור",
       decline: "לא, תודה",
       settings: "הגדרות עוגיות",
@@ -112,7 +112,7 @@ export default {
     homeLabel: "Home",
     cookies: {
       label: "Cookie consent",
-      text: "We use Google Analytics and Google Ads cookies to see how the site is used and to measure our ads. They're set only if you accept.",
+      text: "We use Google Analytics and Google Ads cookies to see how the site is used and to measure our ads. They're set only if you accept. The site itself doesn't save personal details such as your name or email address.",
       accept: "Accept",
       decline: "No thanks",
       settings: "Cookie settings",

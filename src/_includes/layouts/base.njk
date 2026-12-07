@@ -20,8 +20,9 @@
   {%- if membersArea %}
   <meta name="robots" content="noindex">
   {%- endif %}
-  {%- if description %}
-  <meta name="description" content="{{ description }}">
+  {#- A post without its own description falls back to its excerpt (Bing flags pages with none). #}
+  {%- if description or excerpt %}
+  <meta name="description" content="{{ description or (excerpt | truncate(160)) }}">
   {%- endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url | encodeUrl }}">
   <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url | encodeUrl }}">

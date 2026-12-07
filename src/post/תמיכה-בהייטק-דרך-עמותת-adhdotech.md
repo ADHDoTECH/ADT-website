@@ -1,5 +1,6 @@
 ---
 title: "תמיכה בהייטק דרך עמותת ADHDoTECH"
+description: "איך ADHDoTECH תומכת בעובדים עם הפרעת קשב בהייטק ובארגונים שלהם: מנטורינג, סדנאות וסביבת עבודה תומכת, ואיך מתחילים."
 date: 2026-03-30
 author: "David Tsur"
 image: /media/post-ai-image-2854.webp

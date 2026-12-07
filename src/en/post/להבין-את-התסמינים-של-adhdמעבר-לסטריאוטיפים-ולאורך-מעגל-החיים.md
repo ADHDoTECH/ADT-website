@@ -1,5 +1,6 @@
 ---
 title: "ADHD: Not Just for Kids - How It Affects Us at Work"
+description: "ADHD isn't just for kids: how it shows up in adults and at work, why women are diagnosed later, how the symptoms change with age, and the strengths it brings."
 date: 2025-09-07
 updated: 2025-10-10
 author: "Keren Ravitz Ron"

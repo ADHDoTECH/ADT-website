@@ -1,5 +1,6 @@
 ---
 title: "Support in High-Tech Through the ADHDoTECH Nonprofit"
+description: "How ADHDoTECH supports employees with ADHD in high-tech and their organizations: mentoring, workshops, a supportive work environment, and how to get started."
 date: 2026-03-30
 author: "David Tsur"
 image: /media/post-ai-image-2854.webp

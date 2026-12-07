@@ -6,10 +6,6 @@ team:
     role: מייסד ומנכ״ל
     image: /media/people/david-icon.jpg
     linkedin: https://www.linkedin.com/in/davidtsur/
-  - name: נירית רוזן
-    role: מנהלת משאבי אנוש
-    image: /media/pictures/nirit.jpeg
-    linkedin: https://www.linkedin.com/in/nirit-rosen-45115b6/
   - name: טל בולטין
     role: מנהל שיווק ומכירות
     image: /media/people/tal.jpeg
@@ -18,10 +14,10 @@ team:
     role: מנהלת תוכנית המנטורינג (B2C)
     image: /media/img-20240819-wa0010_edited.jpg
     linkedin: https://www.linkedin.com/in/shani-azar
-  - name: עינת לוי
-    role: מנהלת טרנספורמציה דיגיטלית
-    image: /media/people/einat-levi-1.jpg
-    linkedin: https://www.linkedin.com/in/einat-levi/
+  - name: יואב קדר
+    role: מנהל אימפקט ארגוני (B2B)
+    image: /media/logo/copy-of-round-logo.png
+    linkedin: https://www.linkedin.com/in/yoav-kedar/
 board:
   - name: אלון שחק
     role: 'משקיע ומוביל חדשנות סייבר, <a href="https://www.linkedin.com/company/1593/" rel="noopener">Deutsche Telekom</a>'

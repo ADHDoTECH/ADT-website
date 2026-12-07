@@ -6,10 +6,6 @@ team:
     role: Founder and CEO
     image: /media/people/david-icon.jpg
     linkedin: https://www.linkedin.com/in/davidtsur/
-  - name: Nirit Rosen
-    role: Human Resources Manager
-    image: /media/pictures/nirit.jpeg
-    linkedin: https://www.linkedin.com/in/nirit-rosen-45115b6/
   - name: Tal Bolotin
     role: Marketing and Sales Manager
     image: /media/people/tal.jpeg
@@ -18,10 +14,10 @@ team:
     role: Mentoring Program Manager (B2C)
     image: /media/people/shani-azar.jpeg
     linkedin: https://www.linkedin.com/in/shani-azar
-  - name: Einat Levi
-    role: Digital Transformation Manager
-    image: /media/people/einat-levi-1.jpg
-    linkedin: https://www.linkedin.com/in/einat-levi/
+  - name: Yoav Kedar
+    role: Organizational Impact Manager (B2B)
+    image: /media/logo/copy-of-round-logo.png
+    linkedin: https://www.linkedin.com/in/yoav-kedar/
 board:
   - name: Alon Shahak
     role: 'Cyber innovation investor and leader, <a href="https://www.linkedin.com/company/1593/" rel="noopener">Deutsche Telekom</a>'

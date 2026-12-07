@@ -996,3 +996,77 @@ h3 {
   margin-block-end: 0;
   font-size: 1rem;
 }
+
+/* Cookie banner (base.njk): fixed to the bottom of the window until the visitor chooses.
+   "Accept" and "No thanks" are the same size, so declining is as easy as accepting. */
+
+.cookie-banner {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  border-block-start: 4px solid var(--cyan);
+  background: var(--bg);
+  box-shadow: 0 -0.25rem 1.5rem rgb(0 0 0 / 0.12);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.cookie-banner p {
+  flex: 1 1 28rem;
+  margin: 0;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cookie-banner .button {
+  min-width: 7.5rem;
+  border: 2px solid var(--pink-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cookie-banner .button:hover {
+  border-color: var(--blue);
+}
+
+.button-outline {
+  background: var(--bg);
+  color: var(--pink-text);
+}
+
+.button-outline:hover {
+  color: #fff;
+}
+
+/* A button that looks like a link (footer "Cookie settings") */
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--pink-text);
+}

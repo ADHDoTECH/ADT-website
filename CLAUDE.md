@@ -22,7 +22,9 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 - Deploy from this machine, then commit and push every change to `main` on GitHub (`git` and `gh` use the `adt-dudi` / `david@adhdotech.org` identity here). There is no automatic deploy.
 - After a deploy, open https://adt-website-28182.web.app to check it.
 - Google Search Console has the property `https://www.adhdotech.org/` (David is an owner). It is verified by the DNS TXT record `google-site-verification=…` on `adhdotech.org` in Squarespace: never delete that record. Google reads `/sitemap.xml` on its own.
-- Google Analytics 4: every page carries the tag for `G-BYRSLC98WH`, the www.adhdotech.org stream the Wix site used, so the history continues (ID in `site.js`, tag in `base.njk`). It runs only on `www.adhdotech.org` and `adhdotech.org`: local previews and web.app aren't counted. Check it in Analytics → Realtime.
+- Google Analytics 4: every page carries the tag for `G-BYRSLC98WH`, the www.adhdotech.org stream the Wix site used, so the history continues (ID in `site.js`, tag in `base.njk`). The Google Ads account linked to it loads through the same tag. It runs only on `www.adhdotech.org` and `adhdotech.org`: local previews and web.app aren't counted. Check it in Analytics → Realtime.
+- Cookie banner (`base.njk`, words in `site.js` → `cookies`, styles at the end of `site.css`): nothing from Google loads until the visitor clicks Accept; the choice is kept in `localStorage` (`adt-cookie-consent`). "No thanks" removes Google's cookies, and "Cookie settings" in the footer reopens the banner. On localhost the banner works but Analytics never loads; test the full flow on the live site.
+- The stylesheet link carries a hash of `site.css` (`versioned` filter in `eleventy.config.js`), so a style change reaches returning visitors at once despite the hour-long browser cache.
 
 ## How the site is built
 

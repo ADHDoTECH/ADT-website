@@ -4,6 +4,7 @@
 // `/about`, `/post/<slug>`, `/en/about`.
 
 import fs from "node:fs";
+import crypto from "node:crypto";
 import { readPassword, readPages, hashPassword, lockPage } from "./members-area.js";
 import site from "./src/_data/site.js";
 
@@ -59,6 +60,13 @@ export default async function (eleventyConfig) {
 
   // A page URL as it goes into <link>, <meta> and the sitemap: Hebrew slugs percent-encoded.
   eleventyConfig.addFilter("encodeUrl", (url) => encodeURI(url));
+
+  // "/assets/site.css" -> "/assets/site.css?v=<hash of the file>": browsers cache assets for an
+  // hour, so a changed stylesheet gets a new URL and reaches returning visitors at once.
+  eleventyConfig.addFilter("versioned", (url) => {
+    const hash = crypto.createHash("md5").update(fs.readFileSync("src" + url)).digest("hex");
+    return url + "?v=" + hash.slice(0, 8);
+  });
 
   // The blog posts of each language, newest first: src/post/ (Hebrew) and src/en/post/ (English).
   // An English post has the same file name as its Hebrew post, so the two pair up by URL.

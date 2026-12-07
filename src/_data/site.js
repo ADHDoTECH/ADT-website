@@ -22,7 +22,8 @@ export default {
   // The image shown when a page is shared on social media, unless the page sets `image`.
   shareImage: "/media/logo/copy-of-round-logo.png",
   // Google Analytics 4: the www.adhdotech.org data stream in the ADT Analytics account, the same one
-  // the Wix site used. The tag runs only on the live domain, so previews and web.app aren't counted.
+  // the Wix site used. The tag loads only after a visitor accepts the cookie banner, and only on the
+  // live domain, so previews and web.app aren't counted.
   analyticsId: "G-BYRSLC98WH",
   analyticsHosts: ["www.adhdotech.org", "adhdotech.org"],
 
@@ -42,6 +43,14 @@ export default {
     skipToContent: "דלג לתוכן",
     menuLabel: "תפריט ראשי",
     homeLabel: "דף הבית",
+    // The cookie banner: Google Analytics and Google Ads load only after "accept".
+    cookies: {
+      label: "הסכמה לעוגיות",
+      text: "אנחנו משתמשים בעוגיות של Google Analytics ו-Google Ads כדי להבין איך משתמשים באתר ולמדוד את הפרסום שלנו. הן נשמרות רק אם תאשרו.",
+      accept: "אישור",
+      decline: "לא, תודה",
+      settings: "הגדרות עוגיות",
+    },
     // Contact and Donate are email links (no forms or payments in Stage 1).
     contact: "צרו קשר",
     contactHref: mailto("צור קשר - אתר ADHDoTECH"),
@@ -101,6 +110,13 @@ export default {
     skipToContent: "Skip to content",
     menuLabel: "Main menu",
     homeLabel: "Home",
+    cookies: {
+      label: "Cookie consent",
+      text: "We use Google Analytics and Google Ads cookies to see how the site is used and to measure our ads. They're set only if you accept.",
+      accept: "Accept",
+      decline: "No thanks",
+      settings: "Cookie settings",
+    },
     contact: "Contact us",
     contactHref: mailto("Contact - ADHDoTECH website"),
     donate: "Donate",

@@ -41,24 +41,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | versioned }}">
   {%- if site.analyticsId %}
   <script>
-    if ({{ site.analyticsHosts | dump | safe }}.includes(location.hostname)) {
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { dataLayer.push(arguments); };
-      gtag("js", new Date());
-      gtag("config", "{{ site.analyticsId }}");
-      var ga = document.createElement("script");
-      ga.async = true;
-      ga.src = "https://www.googletagmanager.com/gtag/js?id={{ site.analyticsId }}";
-      document.head.appendChild(ga);
-    }
+    /* Google Analytics (and the Google Ads tags linked to it) load only after the visitor
+       accepts the cookie banner, and only on the live domain. The choice is kept in localStorage. */
+    (function () {
+      var hosts = {{ site.analyticsHosts | dump | safe }};
+      var id = "{{ site.analyticsId }}";
+      window.adtConsentKey = "adt-cookie-consent";
+      window.adtLoadAnalytics = function () {
+        if (window.adtAnalyticsLoaded || hosts.indexOf(location.hostname) < 0) return;
+        window.adtAnalyticsLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag("consent", "default", { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
+        gtag("js", new Date());
+        gtag("config", id);
+        var ga = document.createElement("script");
+        ga.async = true;
+        ga.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(ga);
+      };
+      try {
+        if (localStorage.getItem(adtConsentKey) === "granted") adtLoadAnalytics();
+      } catch (e) {}
+    })();
   </script>
   {%- endif %}
 </head>
 <body>
   <a class="skip-link" href="#main">{{ t.skipToContent }}</a>
+  {%- if site.analyticsId %}
+  <section class="cookie-banner" id="cookie-banner" aria-label="{{ t.cookies.label }}" hidden>
+    <div class="wrap cookie-banner-inner">
+      <p>{{ t.cookies.text }}</p>
+      <div class="cookie-actions">
+        <button type="button" class="button" data-consent="granted">{{ t.cookies.accept }}</button>
+        <button type="button" class="button button-outline" data-consent="denied">{{ t.cookies.decline }}</button>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
 
   <header class="site-header">
     <div class="wrap header-bar">
@@ -131,8 +155,51 @@
         {%- for l in t.legal %}
         <li><a href="{{ l.href }}" rel="noopener">{{ l.label }}</a></li>
         {%- endfor %}
+        {%- if site.analyticsId %}
+        <li><button type="button" class="link-button" data-cookie-settings>{{ t.cookies.settings }}</button></li>
+        {%- endif %}
       </ul>
     </div>
   </footer>
+  {%- if site.analyticsId %}
+  <script>
+    /* The cookie banner: shown until the visitor chooses; "Cookie settings" in the footer reopens it. */
+    (function () {
+      var banner = document.getElementById("cookie-banner");
+      function choice() {
+        try { return localStorage.getItem(adtConsentKey); } catch (e) { return null; }
+      }
+      function removeGoogleCookies() {
+        document.cookie.split(";").forEach(function (c) {
+          var name = c.split("=")[0].trim();
+          if (!/^(_ga|_gid|_gat|_gcl)/.test(name)) return;
+          ["", "; domain=" + location.hostname, "; domain=." + location.hostname.replace(/^www\./, "")].forEach(function (d) {
+            document.cookie = name + "=; Max-Age=0; path=/" + d;
+          });
+        });
+      }
+      if (!choice()) banner.hidden = false;
+      banner.addEventListener("click", function (e) {
+        var button = e.target.closest("[data-consent]");
+        if (!button) return;
+        var value = button.getAttribute("data-consent");
+        try { localStorage.setItem(adtConsentKey, value); } catch (e) {}
+        banner.hidden = true;
+        if (value === "granted") {
+          adtLoadAnalytics();
+        } else {
+          removeGoogleCookies();
+          if (window.adtAnalyticsLoaded) location.reload();
+        }
+      });
+      document.querySelectorAll("[data-cookie-settings]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          banner.hidden = false;
+          banner.querySelector("button").focus();
+        });
+      });
+    })();
+  </script>
+  {%- endif %}
 </body>
 </html>

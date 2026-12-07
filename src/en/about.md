@@ -54,6 +54,20 @@ advisors:
 
 <p class="lead">Enabling ADHD workers to thrive in the high-tech industry</p>
 
+<section class="band">
+
+## ADHDoTECH at a glance
+
+- **Who we are:** a registered Israeli nonprofit, קשב-טק (ADHDOTECH (R.A.), no. 580815967).
+- **Since:** active since 2022, registered as a nonprofit in April 2025.
+- **For whom:** people with ADHD in high-tech, the mentors who guide them, and organizations that employ people with ADHD.
+- **What we do:** a 12-week personal mentoring program, a professional community with meetups and lectures, and lectures, ADHD mapping and manager training for organizations.
+- **Where:** across Israel, on Zoom and in person.
+- **Founder and CEO:** David Tsur.
+- **Contact:** [info@adhdotech.org](mailto:info@adhdotech.org)
+
+</section>
+
 At ADHDoTECH, we are leading a real change in the approach to employing people with ADHD in the Israeli high-tech industry. We believe that the talents of people with ADHD are unique assets to organizations: groundbreaking creativity, relentless curiosity, mental toughness and empathy, mental flexibility, and the ability to function exceptionally in environments of uncertainty and pressure. These abilities place them at the forefront of innovation – exactly what it takes to lead and succeed in the high-tech world.
 
 Despite these benefits, challenges such as burnout, job instability and misperception of their abilities may prevent them from realizing their full potential. We are here to bridge the gap between the individual's talent and challenges, and to lead to successful and meaningful integration into the high-tech industry.

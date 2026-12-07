@@ -813,6 +813,11 @@ h3 {
   margin: 0;
 }
 
+.footer-legal .footer-about {
+  margin-block-end: 0.5rem;
+  max-width: 48rem;
+}
+
 .footer-links {
   margin: 0;
   padding: 0;

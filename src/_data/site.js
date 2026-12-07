@@ -108,6 +108,8 @@ export default {
       { label: "תנאי שימוש ותקנון", href: termsOfUse },
     ],
     rights: "כל הזכויות שמורות.",
+    // One line in every page's footer that says what ADHDoTECH is (GEO, issue 18).
+    footerAbout: "ADHDoTECH (קשב-טק, ע״ר 580815967) היא עמותה ישראלית שעוזרת לאנשים עם הפרעת קשב וריכוז (ADHD) להצליח בהייטק, באמצעות מנטורינג, קהילה ושירותים לארגונים.",
     // Words used by the blog and the Past Events list.
     blog: "בלוג",
     backToBlog: "לכל הפוסטים",
@@ -173,6 +175,7 @@ export default {
       { label: "Terms of use (in Hebrew)", href: termsOfUse },
     ],
     rights: "All rights reserved.",
+    footerAbout: "ADHDoTECH (קשב-טק, Israeli nonprofit no. 580815967) helps people with ADHD succeed in high-tech, through mentoring, a community and services for organizations.",
     blog: "Blog",
     backToBlog: "All posts",
     readMore: "Read more",

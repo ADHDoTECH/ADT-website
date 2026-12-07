@@ -1,7 +1,8 @@
 {#- The one shared layout: header (logo, menu, language switch), page content, footer.
     `lang` is "he" for pages under src/ and "en" for pages under src/en/.
     Front matter a page may set: `title` (shown as "<title> | ADHDoTECH"), `seoTitle` (the
-    whole <title> instead), `description`, and `image` (the social share image).
+    whole <title> instead), `description`, and `image` (the social share image). For the
+    structured data in <head> (structured-data.js): `faq` and `listsPastEvents`.
     `membersArea` is set by the build for the Members Area pages (members-area.js): they are
     kept out of search engines, and their content is marked for the password form. -#}
 {%- set t = site[lang] -%}
@@ -37,6 +38,11 @@
   <meta property="og:url" content="{{ site.url }}{{ page.url | encodeUrl }}">
   <meta property="og:image" content="{{ site.url }}{{ shareImage }}">
   <meta name="twitter:card" content="summary_large_image">
+  {{ {
+    url: page.url, lang: lang, title: title, fullTitle: fullTitle, description: description,
+    content: content, membersArea: membersArea, faq: faq, listsPastEvents: listsPastEvents,
+    excerpt: excerpt, image: image, date: page.date, updated: updated, author: author
+  } | structuredData(pastEvents) | safe }}
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

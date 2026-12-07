@@ -1,6 +1,7 @@
 ---
 title: Questions and answers
 description: "Questions and answers about ADHDoTECH: who benefits from our services, the challenges and strengths of employees with ADHD in high-tech, the mentoring program, our community, and how to join."
+faq: true
 ---
 <img class="banner" src="/media/pictures/untitled-design.webp" alt="">
 

@@ -57,11 +57,41 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | Logo, favicon | `src/assets/` | `/assets/...` |
 | Redirects for removed Wix pages | `redirects` in `firebase.json` | – |
 | Sitemap for search engines | `src/sitemap.njk`, every page with its other-language page; `src/robots.txt` | `/sitemap.xml` |
+| Who ADHDoTECH is, for Answer Engines (legal name, number, description, founder, profiles) | `organization` in `src/_data/site.js`; see GEO below | – |
+| Structured data (schema.org JSON-LD) | `structured-data.js`, called in `base.njk`; front matter `faq`, `listsPastEvents` | in each page's `<head>` |
+| Summary for AI tools | `src/llms.txt.njk` | `/llms.txt` |
+| IndexNow (tells Bing which pages changed) | `indexnow.js`, run by `npm run deploy`; key in `site.js`, served by `src/indexnow-key.njk` | `/<key>.txt` |
 
 - No videos or files over a few MB in git (GitHub rejects files over 100 MB). Videos go on YouTube; the backup of the Wix media the site used is in the ADT - Main shared drive, `Marketing/Marketing New/Website/wix-media-backup` (issue 11).
 - Nothing the site uses may point at `wixstatic.com`: copy the file into `src/media/`.
 - Contact and Donate are email links to info@adhdotech.org (`site.js`). Stage 1 has no forms, payments or logins.
 - Removed Wix pages redirect to the home page of their language (`/` or `/en/`), with a 301 in `firebase.json`.
+- `/mentoring` redirects to `/mentoring-program`: a Google Ads ad links to it. Keep it while ads may use it.
+
+## GEO: Answer Engines
+
+The aim is that Answer Engines (ChatGPT, Perplexity, Google's AI Overviews, Gemini, Copilot, Claude) name ADHDoTECH and describe it correctly. The plan and every decision: map issue https://github.com/ADHDoTECH/ADT-website/issues/14.
+
+- **Every crawler may read the site, AI training crawlers included** ([ADR 0001](docs/adr/0001-let-ai-crawlers-read-the-site.md)). Don't add `Disallow` rules to `src/robots.txt`.
+- **Structured data** (`structured-data.js`). Every page's `<head>` has schema.org JSON-LD: the organisation (`organization` in `site.js`), the website and the page.
+  - Blog posts add a BlogPosting.
+  - A page with `faq` in its front matter is an FAQPage, built from its own `###` questions. Use `faq: true` for the whole page, or a list of the `##` headings to read, like the mentoring page's `["שאלות נפוצות"]`. A question added under those headings is included automatically.
+  - `listsPastEvents: true` adds every Past Event.
+  - The Members Area and the 404 page get none.
+  - After changing it, check a page at https://validator.schema.org (reload the validator between URLs).
+- **`/llms.txt`** (`src/llms.txt.njk`): an English summary with links to the main pages in both languages and to the posts, built from front matter. A new main page goes in its `main` list.
+- **IndexNow** (`indexnow.js`): `npm run deploy` ends by telling Bing and the other IndexNow engines which pages changed since the last deploy. It keeps page hashes in `.indexnow.json`, which git ignores. `npm run indexnow -- --all` resubmits every page. The key in `site.js` is public by design. If you change it, the key file changes with it.
+- **Facts on the site:**
+  - legal name קשב-טק (ע״ר), number 580815967
+  - active since 2022, registered in April 2025
+  - works across Israel, on Zoom and in person
+- **Never on the site:**
+  - the street address
+  - that donations are tax-deductible (there is no section 46 approval)
+  - the Mentoring Program's amount (it's a Program Donation, see `GLOSSARY.md`)
+- **Numbers:** every number needs a published source. The facts page (issue 19) becomes the single source of numbers.
+- **Visible text:** David approves every visible text change. The hidden layer doesn't need approval.
+- **Measuring:** the baseline is `reports/geo-baseline-2026-12-07.md`. Re-check about 8 weeks after the content changes (issue 22), in a browser with no Google sign-in.
 
 ## Members Area
 

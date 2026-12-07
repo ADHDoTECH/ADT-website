@@ -1,0 +1,45 @@
+---
+permalink: /llms.txt
+layout: false
+eleventyExcludeFromCollections: true
+---
+{#- /llms.txt (see llmstxt.org): a plain summary of ADHDoTECH and links to its main pages, for AI
+    tools. In English, with the Hebrew pages listed too. The facts come from site.js
+    (`organization`), the page titles and descriptions from each page's front matter, and the
+    posts from the blog. The Members Area is left out. See CLAUDE.md, GEO. -#}
+{%- set o = site.organization -%}
+{%- set main = ["/", "/about", "/mentoring-program", "/org-solutions", "/q-a", "/blank-1", "/events-recording", "/s-projects-side-by-side", "/blog", "/contact"] -%}
+# {{ site.name }}
+
+> {{ o.description.en | safe }}
+
+- Legal name: {{ o.legalName }}, in English "ADHDOTECH (R.A.)". Israeli nonprofit registration number {{ o.registrationNumber }}, registered in April 2025, active since {{ o.foundingDate }}.
+- Serves people with ADHD in high-tech first, then the mentors who guide them, then the organizations that employ people with ADHD.
+- Works across Israel, on Zoom and in person.
+- Contact: {{ site.email }}
+- The website is in Hebrew (the main language, at the root) and English (under /en/).
+
+## Main pages
+
+{% for path in main %}
+{%- set p = collections.all | pageAt("/en/" if path == "/" else "/en" + path) %}
+{%- if p %}- [{{ "Home" if path == "/" else p.data.title | safe }}]({{ site.url }}{{ p.url | encodeUrl }}){% if p.data.description %}: {{ p.data.description | safe }}{% endif %}
+{% endif %}
+{%- endfor %}
+## Blog posts
+
+{% for p in collections.postsEn %}
+{%- if true %}- [{{ p.data.title | safe }}]({{ site.url }}{{ p.url | encodeUrl }}) ({{ p.date | isoDate }}, by {{ p.data.author }}){% if p.data.description %}: {{ p.data.description | safe }}{% endif %}
+{% endif %}
+{%- endfor %}
+## The same pages in Hebrew
+
+{% for path in main %}
+{%- set p = collections.all | pageAt(path) %}
+{%- if p %}- [{{ p.data.title | safe }}]({{ site.url }}{{ p.url | encodeUrl }})
+{% endif %}
+{%- endfor %}
+{%- for p in collections.postsHe %}
+{%- if true %}- [{{ p.data.title | safe }}]({{ site.url }}{{ p.url | encodeUrl }})
+{% endif %}
+{%- endfor %}

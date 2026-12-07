@@ -28,6 +28,7 @@ mentors:
     name: "Racheli Ben-Zvi, mentor"
     image: /media/people/img_3205_edited.jpg
     link: https://www.linkedin.com/in/racheli-ben-zvi-84a8581/
+faq: ["Frequently asked questions"]
 ---
 {% from "components.njk" import stats, quotes %}
 # Our unique mentoring program for ADHDoers: the path to success in high-tech

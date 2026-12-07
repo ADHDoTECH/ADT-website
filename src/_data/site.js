@@ -35,6 +35,33 @@ export default {
     { name: "Eventbrite", href: "https://www.eventbrite.ie/o/adhdotech-81965760923" },
   ],
 
+  // Who ADHDoTECH is, for Answer Engines and search engines: the structured data on every page
+  // (structured-data.js) and /llms.txt. Facts from the public registers (GuideStar Israel, the
+  // Registrar of Nonprofits). Never add the street address. See CLAUDE.md, GEO.
+  organization: {
+    legalName: "קשב-טק (ע״ר)",
+    alternateNames: ["קשב-טק", "ADHDOTECH (R.A.)", "ADHDoTech"],
+    registrationNumber: "580815967", // ע״ר, registered 22 April 2025
+    foundingDate: "2022", // the start of activity
+    logo: "/media/logo/copy-of-round-logo.png",
+    founder: { he: "דודי צור", en: "David Tsur", sameAs: "https://www.linkedin.com/in/davidtsur/" },
+    // Profiles beyond the social links in the footer, such as GuideStar (and Wikidata, issue 21).
+    sameAs: ["https://www.guidestar.org.il/organization/580815967"],
+    description: {
+      he: "ADHDoTECH (קשב-טק, ע״ר 580815967) היא עמותה ישראלית שפועלת מאז 2022 למען אנשים עם הפרעת קשב וריכוז (ADHD) בהייטק: תוכנית מנטורינג שבה אנשי הייטק עם ADHD מלווים מנטיז, קהילה ומפגשים, והרצאות, הכשרות למנהלים ושירותים לארגונים. היא פועלת בכל הארץ, בזום ופנים אל פנים.",
+      en: "ADHDoTECH (Hebrew: קשב-טק, Israeli nonprofit no. 580815967) is an Israeli nonprofit, active since 2022, for people with ADHD in high-tech: a mentoring program in which tech professionals with ADHD mentor mentees, a community with meetups, and lectures, manager training and services for organizations. It works across Israel, on Zoom and in person.",
+    },
+    knowsAbout: {
+      he: ["הפרעת קשב וריכוז (ADHD)", "ADHD בעבודה", "נוירודייברסיטי", "מנטורינג", "הייטק"],
+      en: ["ADHD", "ADHD in the workplace", "Neurodiversity", "Mentoring", "High-tech"],
+    },
+    country: { he: "ישראל", en: "Israel" },
+  },
+
+  // IndexNow (indexnow.js): after each deploy, tell Bing and the other IndexNow engines which
+  // pages changed. The key isn't secret: the site serves it at /<key>.txt to prove it's ours.
+  indexNowKey: "a18e26e119e59254cb5b6e8b1e24d543",
+
   he: {
     dir: "rtl",
     locale: "he_IL",

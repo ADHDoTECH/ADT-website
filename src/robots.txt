@@ -1,3 +1,5 @@
+# Every crawler may read the whole site, AI crawlers included (training ones too):
+# see docs/adr/0001-let-ai-crawlers-read-the-site.md in the site's repository.
 User-agent: *
 Allow: /
 

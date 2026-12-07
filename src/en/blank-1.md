@@ -1,6 +1,7 @@
 ---
 title: Events
 description: "ADHDoTECH's upcoming and past events: lectures, workshops and meetups on ADHD at work and in high-tech."
+listsPastEvents: true
 ---
 {% from "components.njk" import pastEventList %}
 # Events

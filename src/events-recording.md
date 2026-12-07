@@ -1,6 +1,7 @@
 ---
 title: הרצאות אחרונות
 description: "ההרצאות האחרונות של קהילת ADHDoTECH על האתגרים והפערים של אנשי הקשב בהייטק וכיצד אנחנו מצמצמים אותם."
+listsPastEvents: true
 ---
 {% from "components.njk" import pastEventList %}
 # הרצאות אחרונות

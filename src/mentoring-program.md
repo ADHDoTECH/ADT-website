@@ -28,6 +28,7 @@ mentors:
     name: "רחלי בן-צבי, מנטורית"
     image: /media/people/img_3205_edited.jpg
     link: https://www.linkedin.com/in/racheli-ben-zvi-84a8581/
+faq: ["שאלות נפוצות"]
 ---
 {% from "components.njk" import stats, quotes %}
 # תכנית המנטורינג הייחודית ל-ADHDoers: המסלול להצלחה בהייטק

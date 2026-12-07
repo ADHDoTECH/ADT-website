@@ -5,6 +5,8 @@ _site/
 # Firebase
 .firebase/
 *-debug.log
+# IndexNow: what indexnow.js last submitted (this machine only)
+.indexnow.json
 
 # Local settings and secrets (the Shared Password is never committed)
 .shared-password

@@ -1,6 +1,7 @@
 ---
 title: אירועים
 description: "אירועים קרובים ואירועי עבר של ADHDoTECH: הרצאות, סדנאות ומיטאפים על הפרעת קשב וריכוז בעבודה ובהייטק."
+listsPastEvents: true
 ---
 {% from "components.njk" import pastEventList %}
 # אירועים

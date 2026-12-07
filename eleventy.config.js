@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { readPassword, readPages, hashPassword, lockPage } from "./members-area.js";
+import { structuredData } from "./structured-data.js";
 import site from "./src/_data/site.js";
 
 export default async function (eleventyConfig) {
@@ -91,6 +92,12 @@ export default async function (eleventyConfig) {
     }).format(new Date(date)),
   );
   eleventyConfig.addFilter("isoDate", (date) => new Date(date).toISOString().slice(0, 10));
+
+  // The page at a URL, or undefined: {% set p = collections.all | pageAt("/en/about") %}.
+  eleventyConfig.addFilter("pageAt", (pages, url) => (pages || []).find((p) => p.url === url));
+
+  // The page's schema.org JSON-LD for Answer Engines and search engines (structured-data.js).
+  eleventyConfig.addFilter("structuredData", (data, pastEvents) => structuredData(data, pastEvents));
 
   // A YouTube video, e.g. {% youtube "Xy4zA1i2DpA", "ADT Mentoring program video #1" %}.
   // The site's videos are unlisted on the ADHDoTECH channel; youtube-nocookie.com

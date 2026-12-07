@@ -14,7 +14,7 @@ We believe in harnessing the unique talents of people with ADHD and turning the 
 ### Who can benefit from ADHDoTECH's services?
 
 - Workers with ADHD who want to succeed in high-tech
-- Employers who seek diversity and understand that 10% of high-tech workers have ADHD
+- Employers who seek diversity, and know that in surveys of tech workers about one in ten report ADHD ([facts and figures](/en/adhd-facts))
 - Organizations and startups looking for tools to manage diverse teams effectively
 
 ### What challenges do people with ADHD experience in the workplace?

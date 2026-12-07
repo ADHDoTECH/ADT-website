@@ -95,6 +95,7 @@ export default {
       heading: "מידע נוסף",
       links: [
         { label: "שאלות ותשובות", href: "/q-a" },
+        { label: "עובדות ונתונים על ADHD בעבודה", href: "/adhd-facts" },
         { label: "התנדבו ב-ADHDoTECH", href: forms.volunteer },
         { label: "הרצאות אחרונות", href: "/events-recording" },
         { label: "שירותים לארגונים", href: "/org-solutions" },
@@ -162,6 +163,7 @@ export default {
       heading: "Quick navigation",
       links: [
         { label: "Questions and answers", href: "/en/q-a" },
+        { label: "ADHD at work: facts and figures", href: "/en/adhd-facts" },
         { label: "Volunteer at ADHDoTECH", href: forms.volunteer },
         { label: "Recent lectures", href: "/en/events-recording" },
         { label: "Services for organizations", href: "/en/org-solutions" },

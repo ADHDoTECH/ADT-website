@@ -561,17 +561,6 @@ h3 {
   border-radius: 0.25rem;
 }
 
-.gallery-sheets {
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: 1rem;
-}
-
-.gallery-sheets img {
-  aspect-ratio: auto;
-  object-fit: contain;
-  border: 1px solid var(--line);
-}
-
 /* Press articles and podcasts */
 .press {
   margin: 1.5rem 0;
@@ -621,25 +610,96 @@ h3 {
   }
 }
 
-/* Documents to download */
-.docs {
-  margin: 1.5rem 0;
+/* Brochures to download (the More Info page): a preview of page 1, a line, a button */
+.brochures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 2.5rem;
   padding: 0;
   list-style: none;
 }
 
-.docs li {
-  padding-block: 0.75rem;
-  border-block-end: 1px solid var(--line);
+.brochure {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
-.doc-title {
-  display: block;
-  font-weight: 700;
+.brochure-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  padding: 0.75rem;
+  background: var(--surface);
+  border-radius: 0.25rem;
 }
 
-.doc-note {
+.brochure-preview img {
+  max-height: 100%;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  transition: transform 0.15s ease;
+}
+
+.brochure-preview:hover img {
+  transform: scale(1.03);
+}
+
+.brochure h3 {
+  margin-block: 1rem 0.25rem;
+}
+
+.brochure p {
+  margin-block: 0 0.75rem;
+  font-size: 1rem;
+}
+
+.brochure .brochure-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block: auto 0;
+}
+
+.brochure-meta {
   color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Phones: a small preview beside the words */
+@media (max-width: 32rem) {
+  .brochure {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 0 1rem;
+  }
+
+  .brochure-preview {
+    grid-row: 1 / -1;
+    align-self: start;
+    padding: 0.4rem;
+  }
+
+  .brochure h3 {
+    margin-block-start: 0;
+  }
+}
+
+/* A service card's brochure link, beside its button */
+.card-brochure {
+  margin-inline-start: 0.75rem;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brochure-preview img {
+    transition: none;
+  }
 }
 
 /* Figures (mentoring program results) */
@@ -664,6 +724,21 @@ h3 {
   color: var(--pink-text);
   font-size: 2.25rem;
   line-height: 1.2;
+}
+
+/* Numbered sources (the facts page) */
+.sources {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.sources li {
+  margin-block-end: 0.5rem;
+}
+
+.sources li:target {
+  background: var(--surface);
+  outline: 2px solid var(--cyan);
 }
 
 /* Past Events */

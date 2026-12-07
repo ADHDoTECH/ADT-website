@@ -2,10 +2,10 @@
 title: Mentoring program
 description: "Struggling with ADHD and looking for tools to get the most out of your work in high-tech? ADHDoTECH's mentoring program: 10 personal sessions over 12 weeks with mentors from the high-tech world."
 results:
-  - { value: "31%", text: "improvement in overall coping with ADHD difficulties" }
-  - { value: "50%", text: "reduction in procrastination incidents" }
-  - { value: "43%", text: "improvement in time management" }
-  - { value: "35%", text: "improvement in getting messages across and communication" }
+  - { value: "17%", text: "fewer difficulties overall" }
+  - { value: "18%", text: "fewer cognitive difficulties: organization, time management, procrastination, forgetfulness" }
+  - { value: "20%", text: "fewer personal difficulties: self-image, stress and frustration, anger at oneself" }
+  - { value: "12%", text: "fewer interpersonal difficulties: outbursts, communication, regulating behavior" }
 mentees:
   - text: "This journey was not easy. It involved a lot of self-work, reflection, and dealing with challenges that I thought would remain constant, but together with the mentor who became a friend and with the help of the structured process of the program, we were able to identify the places where I needed to improve… Today I feel equipped with the tools and confidence to deal with day-to-day challenges."
     name: "Hallel Levi, mentee"
@@ -46,9 +46,13 @@ At the end of the program, a summary report is shared with both the mentee and t
 
 {% youtube "vLa5k1HJTWc", "The ADHDoTECH mentoring program" %}
 
-## So far, the three cycles of the program have improved on average:
+## Results of the first three cycles
+
+The 13 mentees of the first three cycles filled in a questionnaire on their difficulties at the start of the program and at the end. On average, the difficulties they reported fell like this:
 
 {{ stats(results) }}
+
+12 of the 13 mentees reported fewer difficulties at the end of the program. [How we measured it, and what the numbers don't show](/en/adhd-facts#adhdotech-results)
 
 Our mentoring program is a unique opportunity to rediscover your abilities, overcome obstacles and successfully realize your potential in the high-tech world.
 
@@ -76,6 +80,8 @@ During the program, you will go through a comprehensive personal mapping of your
 
 {% button "Mentee registration", "https://forms.monday.com/forms/0b71aea8c58ec66cf661b91019984716?r=euc1&text_mkqfnyg2=mentee" %}
 
+[Brochure for mentees (PDF)](/media/pdf/mentee-onepager-en.pdf)
+
 </section>
 
 ### What our mentees say
@@ -99,6 +105,8 @@ The mentors in our program are high-tech professionals with personal experience 
 The program is managed and supervised by professionals who themselves successfully live with ADHD and know the high-tech world well.
 
 {% button "Mentor registration", "https://forms.monday.com/forms/db958ba3bdd107e938fd6812f2c318b7?r=euc1&mentor_mkqfnyg2=Mentor" %}
+
+[Brochure for mentors (PDF)](/media/pdf/mentor-onepager-en.pdf)
 
 </section>
 

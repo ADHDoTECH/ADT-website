@@ -65,6 +65,7 @@ advisors:
 - **Where:** across Israel, on Zoom and in person.
 - **Founder and CEO:** David Tsur.
 - **Contact:** [info@adhdotech.org](mailto:info@adhdotech.org)
+- **Numbers and sources:** [ADHD and neurodiversity at work: facts and figures](/en/adhd-facts)
 
 </section>
 

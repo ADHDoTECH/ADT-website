@@ -59,6 +59,7 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | Sitemap for search engines | `src/sitemap.njk`, every page with its other-language page; `src/robots.txt` | `/sitemap.xml` |
 | Who ADHDoTECH is, for Answer Engines (legal name, number, description, founder, profiles) | `organization` in `src/_data/site.js`; see GEO below | – |
 | Structured data (schema.org JSON-LD) | `structured-data.js`, called in `base.njk`; front matter `faq`, `listsPastEvents` | in each page's `<head>` |
+| Facts page: every number the site uses, with its source | `src/adhd-facts.md`, `src/en/adhd-facts.md`; sources in front matter (`sources`) | `/adhd-facts`, `/en/adhd-facts` |
 | Summary for AI tools | `src/llms.txt.njk` | `/llms.txt` |
 | IndexNow (tells Bing which pages changed) | `indexnow.js`, run by `npm run deploy`; key in `site.js`, served by `src/indexnow-key.njk` | `/<key>.txt` |
 
@@ -77,6 +78,7 @@ The aim is that Answer Engines (ChatGPT, Perplexity, Google's AI Overviews, Gemi
   - Blog posts add a BlogPosting.
   - A page with `faq` in its front matter is an FAQPage, built from its own `###` questions. Use `faq: true` for the whole page, or a list of the `##` headings to read, like the mentoring page's `["שאלות נפוצות"]`. A question added under those headings is included automatically.
   - `listsPastEvents: true` adds every Past Event.
+  - `sources` (the facts page) adds each source as a `citation`, and `updated` as `dateModified`.
   - The Members Area and the 404 page get none.
   - After changing it, check a page at https://validator.schema.org (reload the validator between URLs).
 - **`/llms.txt`** (`src/llms.txt.njk`): an English summary with links to the main pages in both languages and to the posts, built from front matter. A new main page goes in its `main` list.
@@ -89,7 +91,7 @@ The aim is that Answer Engines (ChatGPT, Perplexity, Google's AI Overviews, Gemi
   - the street address
   - that donations are tax-deductible (there is no section 46 approval)
   - the Mentoring Program's amount (it's a Program Donation, see `GLOSSARY.md`)
-- **Numbers:** every number needs a published source. The facts page (issue 19) becomes the single source of numbers.
+- **Numbers:** every number on the site comes from the facts page (`/adhd-facts`), with a published source listed there. A new number goes on the facts page first, with its source; other pages say it the same way and link there. The Mentoring Program's results are the data report's (Mentees of cycles 1–3, entry vs exit questionnaire); update them on the facts page and the mentoring page together.
 - **Visible text:** David approves every visible text change. The hidden layer doesn't need approval.
 - **Measuring:** the baseline is `reports/geo-baseline-2026-12-07.md`. Re-check about 8 weeks after the content changes (issue 22), in a browser with no Google sign-in.
 

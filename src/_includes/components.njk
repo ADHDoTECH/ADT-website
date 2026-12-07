@@ -29,13 +29,15 @@
 </div>
 {%- endmacro %}
 
-{#- Services: title, image, text, button {label, href}. -#}
+{#- Services: title, image, text, button {label, href}, and optionally brochure {label, href}
+    (the service's PDF, linked beside the button). -#}
 {% macro cards(list) -%}
 <ul class="cards">
 {%- for c in list %}<li class="card">
 {%- if c.image %}<img src="{{ c.image }}" alt="" loading="lazy">{% endif -%}
 <h3>{{ c.title }}</h3><p>{{ c.text | safe }}</p>
-{%- if c.button %}<p class="card-action"><a class="button" href="{{ c.button.href }}">{{ c.button.label }}</a></p>{% endif -%}
+{%- if c.button %}<p class="card-action"><a class="button" href="{{ c.button.href }}">{{ c.button.label }}</a>
+{%- if c.brochure %} <a class="card-brochure" href="{{ c.brochure.href }}">{{ c.brochure.label }}</a>{% endif %}</p>{% endif -%}
 </li>{% endfor -%}
 </ul>
 {%- endmacro %}
@@ -47,8 +49,8 @@
 </ul>
 {%- endmacro %}
 
-{#- A photo gallery: a list of image paths. Each photo opens full size.
-    kind "sheets" shows whole pages (information sheets) instead of cropped photos. -#}
+{#- A photo gallery: a list of image paths. Each photo opens full size. kind adds the class
+    gallery-<kind>. -#}
 {% macro gallery(list, alt, kind) -%}
 <ul class="gallery{% if kind %} gallery-{{ kind }}{% endif %}">
 {%- for src in list %}<li><a href="{{ src }}"><img src="{{ src }}" alt="{{ alt }}" loading="lazy"></a></li>{% endfor -%}
@@ -66,10 +68,15 @@
 </ol>
 {%- endmacro %}
 
-{#- Documents to download: title, file, label (the link text), note (e.g. "in Hebrew"). -#}
-{% macro docs(list) -%}
-<ul class="docs">
-{%- for d in list %}<li><span class="doc-title">{{ d.title }}</span> <a href="{{ d.file }}">{{ d.label }}</a>{% if d.note %} <span class="doc-note">{{ d.note }}</span>{% endif %}</li>{% endfor -%}
+{#- Brochures to download: title, text, file (a PDF under src/), image (a preview of its first
+    page, src/media/pdf/previews/), note (e.g. "in Hebrew"). label is the button's words. -#}
+{% macro brochures(list, label) -%}
+<ul class="brochures">
+{%- for b in list %}<li class="brochure">
+<a class="brochure-preview" href="{{ b.file }}" tabindex="-1" aria-hidden="true"><img src="{{ b.image }}" alt="" loading="lazy"></a>
+<h3>{{ b.title }}</h3>{% if b.text %}<p>{{ b.text }}</p>{% endif %}
+<p class="brochure-action"><a class="button" href="{{ b.file }}">{{ label }}<span class="visually-hidden"> – {{ b.title }}</span></a> <span class="brochure-meta"><span dir="ltr">PDF · {{ b.file | fileSize }}</span>{% if b.note %} {{ b.note }}{% endif %}</span></p>
+</li>{% endfor -%}
 </ul>
 {%- endmacro %}
 
@@ -92,6 +99,14 @@
 <ul class="stats">
 {%- for s in list %}<li><strong>{{ s.value }}</strong> <span>{{ s.text }}</span></li>{% endfor -%}
 </ul>
+{%- endmacro %}
+
+{#- Numbered sources (the facts page): text (the citation, in English), url. The page links
+    to source n as #source-n. The same list goes into the page's structured data. -#}
+{% macro sourceList(list) -%}
+<ol class="sources" dir="ltr" lang="en">
+{%- for s in list %}<li id="source-{{ loop.index }}">{{ s.text }} <a href="{{ s.url }}" rel="noopener">{{ s.url | replace("https://", "") }}</a></li>{% endfor -%}
+</ol>
 {%- endmacro %}
 
 {#- The Mentor Kit's milestones: number, title, image, links [{label, href}]. -#}

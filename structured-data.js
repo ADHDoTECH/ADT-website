@@ -177,6 +177,11 @@ function webPage(d, pageUrl) {
     isPartOf: { "@id": websiteId },
     ...(path === "/" || path === "/about" ? { about: { "@id": orgId } } : {}),
     ...(d.faq && { mainEntity: faqQuestions(d.content, d.faq) }),
+    // The facts page: its numbered sources, and when it was last updated.
+    ...(d.sources && {
+      citation: d.sources.map((s) => ({ "@type": "CreativeWork", name: s.text, url: s.url })),
+    }),
+    ...(d.sources && d.updated && { dateModified: isoDate(d.updated) }),
   };
 }
 

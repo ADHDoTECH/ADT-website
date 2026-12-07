@@ -2,7 +2,7 @@
     `lang` is "he" for pages under src/ and "en" for pages under src/en/.
     Front matter a page may set: `title` (shown as "<title> | ADHDoTECH"), `seoTitle` (the
     whole <title> instead), `description`, and `image` (the social share image). For the
-    structured data in <head> (structured-data.js): `faq` and `listsPastEvents`.
+    structured data in <head> (structured-data.js): `faq`, `listsPastEvents` and `sources`.
     `membersArea` is set by the build for the Members Area pages (members-area.js): they are
     kept out of search engines, and their content is marked for the password form. -#}
 {%- set t = site[lang] -%}
@@ -41,7 +41,8 @@
   {{ {
     url: page.url, lang: lang, title: title, fullTitle: fullTitle, description: description,
     content: content, membersArea: membersArea, faq: faq, listsPastEvents: listsPastEvents,
-    excerpt: excerpt, image: image, date: page.date, updated: updated, author: author
+    excerpt: excerpt, image: image, date: page.date, updated: updated, author: author,
+    sources: sources
   } | structuredData(pastEvents) | safe }}
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -21,6 +21,10 @@ export default {
   tagline: "Unlocking ADHD Talents in High-Tech",
   // The image shown when a page is shared on social media, unless the page sets `image`.
   shareImage: "/media/logo/copy-of-round-logo.png",
+  // Google Analytics 4: the www.adhdotech.org data stream in the ADT Analytics account, the same one
+  // the Wix site used. The tag runs only on the live domain, so previews and web.app aren't counted.
+  analyticsId: "G-BYRSLC98WH",
+  analyticsHosts: ["www.adhdotech.org", "adhdotech.org"],
 
   social: [
     { name: "Instagram", href: "https://www.instagram.com/adhdotech/" },

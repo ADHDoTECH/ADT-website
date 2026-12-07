@@ -21,7 +21,8 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 - The Firebase CLI in this folder is signed in as `david@adhdotech.org`. Never run `firebase login:use` outside this folder: it changes the user's global default.
 - Deploy from this machine, then commit and push every change to `main` on GitHub (`git` and `gh` use the `adt-dudi` / `david@adhdotech.org` identity here). There is no automatic deploy.
 - After a deploy, open https://adt-website-28182.web.app to check it.
-- Google Search Console has the property `https://www.adhdotech.org/` (David is an owner). It is verified by the DNS TXT record `google-site-verification=…` on `adhdotech.org` in Squarespace: never delete that record. The site has no Google Analytics tag, so that is the only verification that still holds. Google reads `/sitemap.xml` on its own.
+- Google Search Console has the property `https://www.adhdotech.org/` (David is an owner). It is verified by the DNS TXT record `google-site-verification=…` on `adhdotech.org` in Squarespace: never delete that record. Google reads `/sitemap.xml` on its own.
+- Google Analytics 4: every page carries the tag for `G-BYRSLC98WH`, the www.adhdotech.org stream the Wix site used, so the history continues (ID in `site.js`, tag in `base.njk`). It runs only on `www.adhdotech.org` and `adhdotech.org`: local previews and web.app aren't counted. Check it in Analytics → Realtime.
 
 ## How the site is built
 

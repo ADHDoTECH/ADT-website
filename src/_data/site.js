@@ -10,8 +10,9 @@ const forms = {
   guestLecturer: "https://forms.monday.com/forms/c2c90977f69e1c10e606e62f8f2b3b74?r=euc1",
   volunteer: "https://forms.monday.com/forms/1a10cc7fd472f55a15c388a668682bb4?r=euc1",
 };
-// One Google Drive file holds both the accessibility statement and the terms of use (Hebrew).
-const legalDoc = "https://drive.google.com/file/d/1_v6rl0_fm4k40YqIo4aoEQFIt31fI0fW/view";
+// The legal documents (Hebrew only), hosted on the site. Originals: ADT - Main shared drive, Legal/תקנון אתר +הנגשה/.
+const accessibilityStatement = "/media/pdf/accessibility-statement-he.pdf";
+const termsOfUse = "/media/pdf/terms-of-use-he.pdf";
 
 export default {
   name: "ADHDoTECH",
@@ -63,8 +64,8 @@ export default {
       ],
     },
     legal: [
-      { label: "הצהרת נגישות", href: legalDoc },
-      { label: "תנאי שימוש ותקנון", href: legalDoc },
+      { label: "הצהרת נגישות", href: accessibilityStatement },
+      { label: "תנאי שימוש ותקנון", href: termsOfUse },
     ],
     rights: "כל הזכויות שמורות.",
     // Words used by the blog and the Past Events list.
@@ -121,8 +122,8 @@ export default {
       ],
     },
     legal: [
-      { label: "Accessibility statement (in Hebrew)", href: legalDoc },
-      { label: "Terms of use (in Hebrew)", href: legalDoc },
+      { label: "Accessibility statement (in Hebrew)", href: accessibilityStatement },
+      { label: "Terms of use (in Hebrew)", href: termsOfUse },
     ],
     rights: "All rights reserved.",
     blog: "Blog",

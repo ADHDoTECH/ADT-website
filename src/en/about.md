@@ -12,7 +12,7 @@ team:
     linkedin: https://www.linkedin.com/in/tal-bolotin-542b9766/
   - name: Shani Azar
     role: Mentoring Program Manager (B2C)
-    image: /media/people/shani-azar.jpeg
+    image: /media/people/shani-azar-2.jpg
     linkedin: https://www.linkedin.com/in/shani-azar
   - name: Yoav Kedar
     role: Organizational Impact Manager (B2B)

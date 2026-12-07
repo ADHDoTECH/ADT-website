@@ -12,7 +12,7 @@ team:
     linkedin: https://www.linkedin.com/in/tal-bolotin-542b9766/
   - name: שני עזר
     role: מנהלת תוכנית המנטורינג (B2C)
-    image: /media/img-20240819-wa0010_edited.jpg
+    image: /media/people/shani-azar-2.jpg
     linkedin: https://www.linkedin.com/in/shani-azar
   - name: יואב קדר
     role: מנהל אימפקט ארגוני (B2B)

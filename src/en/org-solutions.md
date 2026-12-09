@@ -40,7 +40,7 @@ testimonials:
 {% from "components.njk" import cards, quotes %}
 # Services for organizations
 
-<img class="wide-image" src="/media/pictures/brain-illustration.webp" alt="" loading="lazy">
+<img class="wide-image" src="/media/pictures/brain-illustration.webp" alt="Illustration of a brain, one half in bright colours and the other half circuitry" loading="lazy">
 
 <p class="lead">Let's harness the benefits of ADHD employees in your organization!</p>
 

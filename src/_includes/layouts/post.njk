@@ -9,7 +9,7 @@ layout: layouts/base.njk
   <header class="post-header">
     <h1>{{ title }}</h1>
     <p class="post-meta">
-      {%- if authorImage %}<img src="{{ authorImage }}" alt="" width="32" height="32">{% endif -%}
+      {%- if authorImage %}<img src="{{ authorImage }}" alt="{{ author }}" width="32" height="32">{% endif -%}
       <span>{{ author }}</span>
       <time datetime="{{ page.date | isoDate }}">{{ page.date | longDate(lang) }}</time>
       {%- if minutesToRead %}

@@ -22,7 +22,7 @@
 {% macro quotes(list) -%}
 <div class="quotes">
 {%- for q in list %}<figure class="quote">
-{%- if q.image %}<img class="quote-photo" src="{{ q.image }}" alt="" loading="lazy" width="96" height="96">{% endif -%}
+{%- if q.image %}<img class="quote-photo" src="{{ q.image }}" alt="{{ q.name }}" loading="lazy" width="96" height="96">{% endif -%}
 <blockquote><p>{{ q.text | safe }}</p></blockquote>
 <figcaption>{% if q.link %}<a href="{{ q.link }}" rel="noopener">{{ q.name }}</a>{% else %}{{ q.name }}{% endif %}</figcaption>
 </figure>{% endfor -%}
@@ -34,7 +34,7 @@
 {% macro cards(list) -%}
 <ul class="cards">
 {%- for c in list %}<li class="card">
-{%- if c.image %}<img src="{{ c.image }}" alt="" loading="lazy">{% endif -%}
+{%- if c.image %}<img src="{{ c.image }}" alt="{{ c.title }}" loading="lazy">{% endif -%}
 <h3>{{ c.title }}</h3><p>{{ c.text | safe }}</p>
 {%- if c.button %}<p class="card-action"><a class="button" href="{{ c.button.href }}">{{ c.button.label }}</a>
 {%- if c.brochure %} <a class="card-brochure" href="{{ c.brochure.href }}">{{ c.brochure.label }}</a>{% endif %}</p>{% endif -%}
@@ -61,7 +61,7 @@
 {% macro press(list) -%}
 <ol class="press">
 {%- for p in list %}<li class="press-item">
-{%- if p.image %}<a class="press-image" href="{{ p.href }}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{{ p.image }}" alt="" loading="lazy"></a>{% endif -%}
+{%- if p.image %}<a class="press-image" href="{{ p.href }}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy"></a>{% endif -%}
 <div><h2>{{ p.headline }}</h2><p class="press-title"><a href="{{ p.href }}" rel="noopener">{{ p.title }}</a></p>
 {%- if p.byline %}<p class="press-byline">{{ p.byline }}</p>{% endif %}</div>
 </li>{% endfor -%}
@@ -73,7 +73,7 @@
 {% macro brochures(list, label) -%}
 <ul class="brochures">
 {%- for b in list %}<li class="brochure">
-<a class="brochure-preview" href="{{ b.file }}" tabindex="-1" aria-hidden="true"><img src="{{ b.image }}" alt="" loading="lazy"></a>
+<a class="brochure-preview" href="{{ b.file }}" tabindex="-1" aria-hidden="true"><img src="{{ b.image }}" alt="{{ b.title }}" loading="lazy"></a>
 <h3>{{ b.title }}</h3>{% if b.text %}<p>{{ b.text }}</p>{% endif %}
 <p class="brochure-action"><a class="button" href="{{ b.file }}">{{ label }}<span class="visually-hidden"> – {{ b.title }}</span></a> <span class="brochure-meta"><span dir="ltr">PDF · {{ b.file | fileSize }}</span>{% if b.note %} {{ b.note }}{% endif %}</span></p>
 </li>{% endfor -%}
@@ -85,7 +85,7 @@
 {% macro pastEventList(events, lang, recordingLabel) -%}
 <ol class="events">
 {%- for e in events %}<li class="event" id="{{ e.wixSlug }}">
-{%- if e.image %}<img src="{{ e.image }}" alt="" loading="lazy">{% endif -%}
+{%- if e.image %}<img src="{{ e.image }}" alt="{{ e.title[lang] }}" loading="lazy">{% endif -%}
 <div><h3>{{ e.title[lang] }}</h3>
 <p class="event-meta"><time datetime="{{ e.date }}">{{ e.date | longDate(lang) }}</time> <span dir="ltr">{{ e.time }}</span>{% if e.location %} · {{ e.location[lang] }}{% endif %}</p>
 <p>{{ e.description[lang] | nl2br | safe }}</p>
@@ -113,7 +113,7 @@
 {% macro milestones(list) -%}
 <ol class="milestones">
 {%- for m in list %}<li class="milestone">
-{%- if m.image %}<img src="{{ m.image }}" alt="" loading="lazy" width="120" height="120">{% endif -%}
+{%- if m.image %}<img src="{{ m.image }}" alt="{{ m.title }}" loading="lazy" width="120" height="120">{% endif -%}
 <p class="milestone-number">{{ m.number }}</p><h3>{{ m.title }}</h3>
 {%- if m.links %}<ul class="milestone-links">{% for l in m.links %}<li><a href="{{ l.href }}" rel="noopener">{{ l.label }}</a></li>{% endfor %}</ul>{% endif -%}
 </li>{% endfor -%}

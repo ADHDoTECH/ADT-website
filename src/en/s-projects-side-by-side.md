@@ -34,7 +34,7 @@ articles:
     image: /media/screenshot-2025-09-01-183311.png
 ---
 {% from "components.njk" import press %}
-<img class="banner" src="/media/wix-stock/newspaper.jpg" alt="">
+<img class="banner" src="/media/wix-stock/newspaper.jpg" alt="A rolled newspaper">
 
 # In the press
 

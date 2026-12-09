@@ -3,7 +3,7 @@ title: שאלות ותשובות
 description: "שאלות ותשובות על ADHDoTECH: מי נהנה מהשירותים, האתגרים והיתרונות של עובדים עם ADHD בהייטק, תוכנית המנטורינג והקהילה, ואיך מצטרפים."
 faq: true
 ---
-<img class="banner" src="/media/pictures/untitled-design.webp" alt="">
+<img class="banner" src="/media/pictures/untitled-design.webp" alt="איור: אישה מחייכת על רקע של צבעים">
 
 # שאלות ותשובות
 

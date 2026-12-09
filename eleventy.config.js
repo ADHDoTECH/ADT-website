@@ -7,6 +7,7 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import { readPassword, readPages, hashPassword, lockPage } from "./members-area.js";
 import { structuredData } from "./structured-data.js";
+import { lastModified } from "./last-modified.js";
 import site from "./src/_data/site.js";
 
 export default async function (eleventyConfig) {
@@ -104,6 +105,9 @@ export default async function (eleventyConfig) {
 
   // The page's schema.org JSON-LD for Answer Engines and search engines (structured-data.js).
   eleventyConfig.addFilter("structuredData", (data, pastEvents) => structuredData(data, pastEvents));
+
+  // When a page last changed, for the sitemap (last-modified.js): {{ p | lastModified(collections.all) }}.
+  eleventyConfig.addFilter("lastModified", (page, pages) => lastModified(page, pages));
 
   // A YouTube video, e.g. {% youtube "Xy4zA1i2DpA", "ADT Mentoring program video #1" %}.
   // The site's videos are unlisted on the ADHDoTECH channel; youtube-nocookie.com

@@ -9,6 +9,16 @@
     "cleanUrls": true,
     "redirects": [
       {
+        "regex": "^/(?<page>[^/]|[^/][^/][^/]+|[^e/][^/]|e[^n/])/$",
+        "destination": "/:page",
+        "type": 301
+      },
+      {
+        "regex": "^/(?<page>[^/]+/.*[^/])/$",
+        "destination": "/:page",
+        "type": 301
+      },
+      {
         "source": "/mentoring",
         "destination": "/mentoring-program",
         "type": 301

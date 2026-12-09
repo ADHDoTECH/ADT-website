@@ -28,6 +28,8 @@
   <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url | encodeUrl }}">
   {%- if translationUrl %}
   <link rel="alternate" hreflang="{{ otherLang }}" href="{{ site.url }}{{ translationUrl | encodeUrl }}">
+  {#- For a reader of any other language, the Hebrew page: Hebrew is the site's main language. #}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ (page.url if lang == 'he' else translationUrl) | encodeUrl }}">
   {%- endif %}
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:type" content="{{ 'article' if wixPostId else 'website' }}">

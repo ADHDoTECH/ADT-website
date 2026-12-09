@@ -31,9 +31,10 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 - Hebrew is the main language, right-to-left, at the root: `src/about.md` → `/about`.
 - English is left-to-right under `/en/`: `src/en/about.md` → `/en/about`.
 - Paths keep the Wix paths (`/about`, `/post/<slug>`, `/en/about`). Every page builds to `<path>.html`, and Firebase serves it without `.html` (`cleanUrls`). See `eleventy.config.js`.
+- An address with a slash at the end (`/about/`) redirects to the page (`/about`). The first two `redirects` in `firebase.json` do it, and leave the English home page `/en/` alone (Firebase's `trailingSlash` setting would move it to `/en`). The local preview reads these patterns as JavaScript, so write a named group as `(?<name>…)`, not `(?P<name>…)`, or `npm run preview` crashes.
 - `lang` and the layout come from the folder: `src/src.11tydata.json` (Hebrew) and `src/en/en.11tydata.json` (English). A page sets only its own front matter: `title`, `description`, and optionally `seoTitle` (the whole `<title>`, used by the home pages) and `image` (the social share image; default the round logo).
 - Pages are Markdown with Nunjucks. Lists that repeat a pattern (team, testimonials, service cards, logos, press items, documents, figures) sit in the page's front matter and are rendered by the macros in `src/_includes/components.njk`, e.g. `{% from "components.njk" import people %}` then `{{ people(team) }}`. Wrap Markdown in a `<section class="band">` with a blank line after the opening tag and before the closing one. Buttons: `{% button "<label>", "<href>" %}`.
-- The language switch links a page to the page with the same path in the other language (`/about` ↔ `/en/about`). When there is none, it links to the other language's home page.
+- The language switch links a page to the page with the same path in the other language (`/about` ↔ `/en/about`). When there is none, it links to the other language's home page. The same pair goes into each page's `hreflang` links and the sitemap, with the Hebrew page as `x-default`.
 
 ## Where things belong
 
@@ -56,7 +57,7 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | Styles | `src/assets/site.css` (plain CSS, no framework) | `/assets/site.css` |
 | Logo, favicon | `src/assets/` | `/assets/...` |
 | Redirects for removed Wix pages | `redirects` in `firebase.json` | – |
-| Sitemap for search engines | `src/sitemap.njk`, every page with its other-language page; `src/robots.txt` | `/sitemap.xml` |
+| Sitemap for search engines | `src/sitemap.njk`, every page with its other-language page and the date it last changed (`last-modified.js`: a post's `updated` or `date`, any other page's last commit); `src/robots.txt` | `/sitemap.xml` |
 | Who ADHDoTECH is, for Answer Engines (legal name, number, description, founder, profiles) | `organization` in `src/_data/site.js`; see GEO below | – |
 | Structured data (schema.org JSON-LD) | `structured-data.js`, called in `base.njk`; front matter `faq`, `listsPastEvents` | in each page's `<head>` |
 | Facts page: every number the site uses, with its source | `src/adhd-facts.md`, `src/en/adhd-facts.md`; sources in front matter (`sources`) | `/adhd-facts`, `/en/adhd-facts` |

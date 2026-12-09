@@ -3,19 +3,25 @@ permalink: /sitemap.xml
 layout: false
 eleventyExcludeFromCollections: true
 ---
-{#- The sitemap of the new site, for search engines: every page in both languages,
-    each with its counterpart in the other language. The Members Area is left out. -#}
+{#- The sitemap of the new site, for search engines: every page in both languages, each with
+    its counterpart in the other language (Hebrew is the default, x-default) and the date it
+    last changed (last-modified.js). The Members Area is left out. -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {%- for p in collections.all %}
 {%- if not p.data.membersArea %}
 {%- set plang = "en" if p.url.startsWith("/en/") else "he" %}
 {%- set other = p.url | counterpart(plang, collections.all) %}
+{%- set changed = p | lastModified(collections.all) %}
   <url>
     <loc>{{ site.url }}{{ p.url | encodeUrl }}</loc>
+    {%- if changed %}
+    <lastmod>{{ changed }}</lastmod>
+    {%- endif %}
     {%- if other %}
     <xhtml:link rel="alternate" hreflang="{{ plang }}" href="{{ site.url }}{{ p.url | encodeUrl }}"/>
     <xhtml:link rel="alternate" hreflang="{{ 'he' if plang == 'en' else 'en' }}" href="{{ site.url }}{{ other | encodeUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ (p.url if plang == 'he' else other) | encodeUrl }}"/>
     {%- endif %}
   </url>
 {%- endif %}

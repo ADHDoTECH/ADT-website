@@ -94,7 +94,6 @@ The aim is that Answer Engines (ChatGPT, Perplexity, Google's AI Overviews, Gemi
 - **Never on the site:**
   - the street address
   - that donations are tax-deductible (there is no section 46 approval)
-  - the Mentoring Program's amount (it's a Program Donation, see `GLOSSARY.md`)
 - **Numbers:** every number on the site comes from the facts page (`/adhd-facts`), with a published source listed there. A new number goes on the facts page first, with its source; other pages say it the same way and link there. The Mentoring Program's results are the data report's (Mentees of cycles 1–3, entry vs exit questionnaire); update them on the facts page and the mentoring page together.
 - **Visible text:** David approves every visible text change. The hidden layer doesn't need approval.
 - **Measuring:** the baseline is `reports/geo-baseline-2026-12-07.md`. Re-check about 8 weeks after the content changes (issue 22), in a browser with no Google sign-in.

@@ -34,7 +34,8 @@
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:type" content="{{ 'article' if wixPostId else 'website' }}">
   <meta property="og:locale" content="{{ t.locale }}">
-  <meta property="og:title" content="{{ title or fullTitle }}">
+  {#- A home page's `title` ("דף הבית", "Home") is only its name in lists: it shares its whole title. #}
+  <meta property="og:title" content="{{ fullTitle if page.url == t.home else (title or fullTitle) }}">
   {%- if description or excerpt %}
   <meta property="og:description" content="{{ description or excerpt }}">
   {%- endif %}

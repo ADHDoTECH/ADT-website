@@ -23,8 +23,11 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 - After a deploy, open https://adt-website-28182.web.app to check it.
 - Google Search Console has the property `https://www.adhdotech.org/` (David is an owner). It is verified by the DNS TXT record `google-site-verification=…` on `adhdotech.org` in Squarespace: never delete that record. Google reads `/sitemap.xml` on its own.
 - Google Analytics 4: every page carries the tag for `G-BYRSLC98WH`, the www.adhdotech.org stream the Wix site used, so the history continues (ID in `site.js`, tag in `base.njk`). The Google Ads account linked to it loads through the same tag. It runs only on `www.adhdotech.org` and `adhdotech.org`: local previews and web.app aren't counted. Check it in Analytics → Realtime.
-- Cookie banner (`base.njk`, words in `site.js` → `cookies`, styles at the end of `site.css`): nothing from Google loads until the visitor clicks Accept; the choice is kept in `localStorage` (`adt-cookie-consent`). "No thanks" removes Google's cookies, and "Cookie settings" in the footer reopens the banner. On localhost the banner works but Analytics never loads; test the full flow on the live site.
-- The stylesheet link carries a hash of `site.css` (`versioned` filter in `eleventy.config.js`), so a style change reaches returning visitors at once despite the hour-long browser cache.
+- Cookie banner (`base.njk`, words in `site.js` → `cookies`, styles at the end of `site.css`): nothing from Google loads until the visitor clicks Accept (that's why the font is served from the site); the choice is kept in `localStorage` (`adt-cookie-consent`). "No thanks" removes Google's cookies, and "Cookie settings" in the footer reopens the banner. On localhost the banner works but Analytics never loads; test the full flow on the live site.
+- Browser caching (`headers` in `firebase.json`):
+  - Pages and PDFs: an hour.
+  - Images under `/media/`: 30 days, so a changed image needs a new file name.
+  - `site.css` and the fonts: a year. The stylesheet link carries a hash of `site.css` (`versioned` filter in `eleventy.config.js`), so a style change still reaches returning visitors at once.
 
 ## How the site is built
 
@@ -46,8 +49,8 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | English blog post | `src/en/post/<slug>.md`, the same file name as the Hebrew post | `/en/post/<slug>` |
 | Blog list | `src/blog.md`, `src/en/blog.md`; layout `src/_includes/layouts/blog.njk` lists the language's posts, newest first | `/blog`, `/en/blog` |
 | Past Events | data: `src/_data/pastEvents.json`, one entry per Past Event, newest first (date, time, title, description and location per language, image, recording link, Wix slug); listed by the events page (`/blank-1`) and Recent Lectures (`/events-recording`). Each entry's old `/event-details/<slug>` redirects to its place in the list (`firebase.json`) | – |
-| Gallery photos | data: `src/_data/gallery.json`, the same for both languages | – |
-| Media the pages use (images, PDFs) | `src/media/<Wix folder>/<file>` (Wix's root folder: `src/media/<file>`; Wix stock images: `src/media/wix-stock/`), resized for the web. `wix-export/media-map.csv` maps each file to its Wix URL | `/media/...` |
+| Gallery photos | data: `src/_data/gallery.json`, the same for both languages. The gallery shows a 480-pixel WebP copy of each photo (`src/media/gallery-thumbs/`) and links the photo. The build makes a missing copy with `cwebp` (`gallery-thumbs.js`; `brew install webp`): commit it with the photo | – |
+| Media the pages use (images, PDFs) | `src/media/<Wix folder>/<file>` (Wix's root folder: `src/media/<file>`; Wix stock images: `src/media/wix-stock/`), resized for the web. Partner logos get their `width` and `height` from the file (`image-size.js`). `wix-export/media-map.csv` maps each file to its Wix URL | `/media/...` |
 | Videos | unlisted on YouTube (@ADHDoTECH), embedded with `{% youtube "<id>", "<title>" %}` | – |
 | Wix page text and layout, as captured | `wix-export/pages/{he,en}/<slug>.md` (links already point at `/media/` and YouTube) | – |
 | Members Area pages (the Mentor Kit) | `members-area/<path>.md.enc`, encrypted, at the same `<path>` as under `src/`; see Members Area below | `/about-1`, `/en/about-1` |
@@ -112,6 +115,6 @@ The Mentor Kit (`/about-1`, `/en/about-1`) opens only with the Shared Password (
 
 ## Look
 
-From the Wix site: the logo (`src/assets/logo.svg`), the Heebo font (Google Fonts) and the logo's colours, defined once in `src/assets/site.css`:
+From the Wix site: the logo (`src/assets/logo.svg`), the Heebo font (Google Fonts' files, served from `src/assets/fonts/`, licence `OFL.txt`) and the logo's colours, defined once in `src/assets/site.css`:
 pink `#eb0f8a`, orange `#f3911c`, green `#b7d555`, cyan `#50c2da`, blue `#18539b`.
 Pink, orange and green are too light for small text on white: use them for decoration, blue or `--pink-text` (`#c4006f`) for text and buttons.

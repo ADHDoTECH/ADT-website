@@ -49,9 +49,12 @@
     sources: sources
   } | structuredData(pastEvents) | safe }}
   <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap">
+  {#- The Heebo font is served from the site (see the top of site.css). Fetch the parts every
+      page of this language uses before the stylesheet asks for them. #}
+  {%- if lang == "he" %}
+  <link rel="preload" href="/assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+  {%- endif %}
+  <link rel="preload" href="/assets/fonts/heebo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/site.css' | versioned }}">
   {%- if site.analyticsId %}
   <script>
@@ -97,9 +100,12 @@
 
   <header class="site-header">
     <div class="wrap header-bar">
-      <a class="brand" href="{{ t.home }}" aria-label="{{ site.name }} – {{ t.homeLabel }}">
+      {#- The link's name for screen readers is its visible words plus "home page" (WCAG
+          "label in name"), so the hidden words come last. #}
+      <a class="brand" href="{{ t.home }}">
         <img src="/assets/logo.svg" alt="{{ site.name }}" width="280" height="56">
         <span class="tagline" lang="en">{{ site.tagline }}</span>
+        <span class="visually-hidden"> – {{ t.homeLabel }}</span>
       </a>
       <a class="lang-switch" href="{{ otherUrl }}" lang="{{ otherLang }}" hreflang="{{ otherLang }}">{{ site[otherLang].languageName }}</a>
     </div>

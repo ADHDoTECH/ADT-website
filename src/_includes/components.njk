@@ -45,15 +45,15 @@
 {#- Client and partner logos: name, image. -#}
 {% macro logos(list) -%}
 <ul class="logos">
-{%- for l in list %}<li><img src="{{ l.image }}" alt="{{ l.name }}" loading="lazy"></li>{% endfor -%}
+{%- for l in list %}{% set size = l.image | imageSize %}<li><img src="{{ l.image }}" alt="{{ l.name }}" loading="lazy"{% if size %} width="{{ size.width }}" height="{{ size.height }}"{% endif %}></li>{% endfor -%}
 </ul>
 {%- endmacro %}
 
-{#- A photo gallery: a list of image paths. Each photo opens full size. kind adds the class
-    gallery-<kind>. -#}
+{#- A photo gallery: a list of image paths. Each photo shows as a small copy (gallery-thumbs.js)
+    and opens full size. kind adds the class gallery-<kind>. -#}
 {% macro gallery(list, alt, kind) -%}
 <ul class="gallery{% if kind %} gallery-{{ kind }}{% endif %}">
-{%- for src in list %}<li><a href="{{ src }}"><img src="{{ src }}" alt="{{ alt }}" loading="lazy"></a></li>{% endfor -%}
+{%- for src in list %}<li><a href="{{ src }}"><img src="{{ src | galleryThumb }}" alt="{{ alt }}" loading="lazy" width="480" height="360"></a></li>{% endfor -%}
 </ul>
 {%- endmacro %}
 

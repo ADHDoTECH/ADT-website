@@ -8,9 +8,20 @@ import crypto from "node:crypto";
 import { readPassword, readPages, hashPassword, lockPage } from "./members-area.js";
 import { structuredData } from "./structured-data.js";
 import { lastModified } from "./last-modified.js";
+import { makeThumbs, thumbPath } from "./gallery-thumbs.js";
+import { imageSize } from "./image-size.js";
 import site from "./src/_data/site.js";
 
 export default async function (eleventyConfig) {
+  // Small copies of the gallery photos, made before the files are copied (gallery-thumbs.js).
+  eleventyConfig.on("eleventy.before", () => makeThumbs());
+  // A photo that isn't in gallery.json (and so has no small copy) shows as it is.
+  eleventyConfig.addFilter("galleryThumb", (src) =>
+    fs.existsSync(`src${thumbPath(src)}`) ? thumbPath(src) : src,
+  );
+  // An image's width and height, for <img width height> (image-size.js).
+  eleventyConfig.addFilter("imageSize", imageSize);
+
   // Copied to the output as they are.
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/media");

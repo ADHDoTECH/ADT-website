@@ -1,5 +1,6 @@
 ---
 title: אירועים
+seoTitle: "אירועים והרצאות על ADHD בעבודה | ADHDoTECH"
 description: "אירועים קרובים ואירועי עבר של ADHDoTECH: הרצאות, סדנאות ומיטאפים על הפרעת קשב וריכוז בעבודה ובהייטק."
 listsPastEvents: true
 ---

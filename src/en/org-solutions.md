@@ -1,6 +1,7 @@
 ---
 title: Services for organizations
-description: "Let's harness the benefits of ADHD employees in your organization: an introductory lecture, organizational mapping, manager training, 1:1 mentoring, ADHD ambassador training and community."
+seoTitle: "ADHD at Work: Lectures and Manager Training | ADHDoTECH"
+description: "ADHDoTECH helps companies get the best from employees with ADHD: an introductory lecture, manager training, organizational mapping, mentoring and community."
 services:
   - title: Introductory lecture
     image: /media/pictures/cfde7ae5-98ef-4335-aed9-6dc024367da7_1_105_c_edited.jpg

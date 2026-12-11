@@ -1,5 +1,6 @@
 ---
 title: About
+seoTitle: "About ADHDoTECH: Israeli Nonprofit for ADHD in High-Tech"
 description: "ADHDoTECH leads a real change in how the Israeli high-tech industry employs people with ADHD. Meet our team, board of directors and advisory directors."
 team:
   - name: David Tsur

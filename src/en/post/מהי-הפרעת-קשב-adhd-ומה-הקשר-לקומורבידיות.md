@@ -1,6 +1,6 @@
 ---
 title: "What Is ADHD, and How Does It Relate to Comorbidity?"
-description: "What is comorbidity? An explanation of co-occurring conditions in ADHD: which diagnoses appear together with ADHD, why it happens, and what it means for diagnosis and for life in high-tech."
+description: "What is comorbidity in ADHD? Which diagnoses often come with ADHD, why it happens, and what it means for diagnosis and for working in high-tech."
 date: 2025-07-02
 updated: 2025-08-06
 author: "Keren Ravitz Ron"

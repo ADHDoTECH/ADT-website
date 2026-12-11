@@ -1,6 +1,6 @@
 ---
 title: "Maximize your potential with an ADHD mentor"
-description: "Discover how to support and improve your attention and concentration with the help of a professional mentor."
+description: "How an ADHD mentor helps you focus at work: spotting distractions, building routines that fit you, managing time and tasks, and sticking with it."
 date: 2025-10-13
 author: "David Tsur"
 image: /media/post-ai-image-501.webp

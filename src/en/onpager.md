@@ -1,6 +1,6 @@
 ---
 title: Brochures
-description: "Brochures to download about ADHDoTECH's services: for organizations (general information, the introductory lecture, the management workshop, organizational ADHD mapping) and the mentoring program (for mentees, for mentors, and its ESG report)."
+description: "Download ADHDoTECH's brochures: for organizations (lecture, manager workshop, ADHD mapping) and for the mentoring program (mentees, mentors, ESG report)."
 organizations:
   - title: General information
     text: Who we are and what we offer organizations, employees and managers.

@@ -1,6 +1,6 @@
 ---
 title: In the press
-description: "Articles, interviews and podcasts about ADHDoTECH: all our media coverage."
+description: "Articles, interviews and podcasts about ADHDoTECH and ADHD in high-tech: all of the nonprofit's coverage in the media."
 articles:
   - headline: "Why are people with ADHD the best-kept secret in high-tech?"
     title: "The unspoken truth about ADHD in high-tech – on Walla (in Hebrew)"

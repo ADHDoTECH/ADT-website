@@ -1,5 +1,6 @@
 ---
 title: Events
+seoTitle: "Events and Talks on ADHD at Work | ADHDoTECH"
 description: "ADHDoTECH's upcoming and past events: lectures, workshops and meetups on ADHD at work and in high-tech."
 listsPastEvents: true
 ---

@@ -1,6 +1,7 @@
 ---
 title: Mentoring program
-description: "Struggling with ADHD and looking for tools to get the most out of your work in high-tech? ADHDoTECH's mentoring program: 10 personal sessions over 12 weeks with mentors from the high-tech world."
+seoTitle: "ADHD Mentoring Program for Tech Professionals | ADHDoTECH"
+description: "Working in tech with ADHD? ADHDoTECH's mentoring program gives you 10 one-on-one sessions over 12 weeks with a mentor from Israeli high-tech."
 results:
   - { value: "17%", text: "fewer difficulties overall" }
   - { value: "18%", text: "fewer cognitive difficulties: organization, time management, procrastination, forgetfulness" }

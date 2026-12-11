@@ -1,5 +1,6 @@
 ---
 title: הרצאות אחרונות
+seoTitle: "הקלטות של הרצאות על ADHD בעבודה | ADHDoTECH"
 description: "ההרצאות האחרונות של קהילת ADHDoTECH על האתגרים והפערים של אנשי הקשב בהייטק וכיצד אנחנו מצמצמים אותם."
 listsPastEvents: true
 ---

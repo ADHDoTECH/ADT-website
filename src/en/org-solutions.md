@@ -7,7 +7,7 @@ services:
     image: /media/pictures/cfde7ae5-98ef-4335-aed9-6dc024367da7_1_105_c_edited.jpg
     text: In our introductory lecture, David, the founder of ADHDoTECH, shares his personal story of ADHD in high-tech and presents the unique opportunities and challenges faced by employees and managers with ADHD in the high-tech industry. The lecture is intended for all employees and aims to raise awareness and drive an open and accessible dialogue within the organization.
     button: { label: Introductory lecture, href: "https://forms.monday.com/forms/b2cd7b3d2924cd358873d5edbe659300?r=euc1" }
-    brochure: { label: "Brochure (PDF, in Hebrew)", href: /media/pdf/lecture-onepager-he.pdf }
+    brochure: { label: "Brochure (PDF)", href: /media/pdf/lecture-onepager-en.pdf }
   - title: Organizational mapping
     image: /media/pictures/090aec49-fa98-4dbc-8242-cf4c4c08e6a7.jpeg
     text: An anonymous and comprehensive survey that combines personal interviews and surveys of managers and employees, to map the impact of ADHD in the organization. An in-depth organizational report summarizes data on the challenge and current managerial practices, and provides a customized action plan to realize potential and build a supportive environment.
@@ -20,7 +20,7 @@ services:
     brochure: { label: "Brochure (PDF)", href: /media/pdf/managers-training-en.pdf }
   - title: 1:1 mentoring for employees
     image: /media/pictures/img-20240819-wa0010.jpg
-    text: A personalized mentoring program that includes 10 sessions over three months with industry mentors. The program focuses on practical work to address professional challenges and develop the tools to realize employees' superpowers. Data shows a dramatic improvement in participants' effectiveness, focus and ability to express themselves at their best.
+    text: A personalized mentoring program that includes about 10 sessions over three months with industry mentors. The program focuses on practical work to address professional challenges and develop the tools to realize employees' superpowers. Data shows a dramatic improvement in participants' effectiveness, focus and ability to express themselves at their best.
     button: { label: 1:1 mentoring, href: "https://forms.monday.com/forms/3fb8671a109e28381f6932c6a1b648a4?r=euc1" }
   - title: ADHD ambassador training
     image: /media/pictures/20241030_131144_edited.jpg

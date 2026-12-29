@@ -557,6 +557,13 @@ h3 {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  scroll-margin-top: 1rem;
+}
+
+/* The service a link points at (the Board Page's messages link to /org-solutions#lecture etc.). */
+.card:target {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 2px var(--pink);
 }
 
 .card img {

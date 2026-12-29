@@ -57,7 +57,7 @@ The 13 mentees of the first three cycles filled in a questionnaire on their diff
 
 Our mentoring program is a unique opportunity to rediscover your abilities, overcome obstacles and successfully realize your potential in the high-tech world.
 
-<section class="band">
+<section class="band" id="mentees">
 
 ## Mentees
 

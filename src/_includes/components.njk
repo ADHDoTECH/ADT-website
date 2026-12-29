@@ -30,10 +30,10 @@
 {%- endmacro %}
 
 {#- Services: title, image, text, button {label, href}, and optionally brochure {label, href}
-    (the service's PDF, linked beside the button). -#}
+    (the service's PDF, linked beside the button) and id (so a link can point at the service). -#}
 {% macro cards(list) -%}
 <ul class="cards">
-{%- for c in list %}<li class="card">
+{%- for c in list %}<li class="card"{% if c.id %} id="{{ c.id }}"{% endif %}>
 {%- if c.image %}<img src="{{ c.image }}" alt="{{ c.title }}" loading="lazy">{% endif -%}
 <h3>{{ c.title }}</h3><p>{{ c.text | safe }}</p>
 {%- if c.button %}<p class="card-action"><a class="button" href="{{ c.button.href }}">{{ c.button.label }}</a>

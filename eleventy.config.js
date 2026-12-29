@@ -5,7 +5,7 @@
 
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { readPassword, readPages, hashPassword, lockPage } from "./members-area.js";
+import { readPassword, readPages, hashPassword, lockPage, areaOf } from "./members-area.js";
 import { structuredData } from "./structured-data.js";
 import { lastModified } from "./last-modified.js";
 import { makeThumbs, thumbPath } from "./gallery-thumbs.js";
@@ -147,14 +147,31 @@ export default async function (eleventyConfig) {
   }
   if (!password) console.warn("[members-area] No Shared Password here: the Members Area pages are left out.");
   const membersPages = password ? await readPages(password) : [];
+
+  // The Board Page (/board, /en/board) is locked the same way, with its own Board Password.
+  // It is in the main menu, so a build without it fails instead of deploying a dead link.
+  const boardPassword = readPassword("board");
+  const boardPages = boardPassword ? await readPages(boardPassword, "board") : [];
+  if (boardPages.length < 2) {
+    const problem = boardPassword
+      ? "members-area/board.md.enc and en/board.md.enc are missing"
+      : "No Board Password: set BOARD_PASSWORD or put it in .board-password";
+    if (isBuild) throw new Error(`${problem} (see CLAUDE.md, Members Area).`);
+    console.warn(`[members-area] ${problem}: the Board Page is left out.`);
+  }
+  membersPages.push(...boardPages);
   for (const p of membersPages) {
     eleventyConfig.addTemplate(p.path, p.content, { membersArea: true });
   }
 
   eleventyConfig.on("eleventy.after", async ({ results }) => {
     if (!membersPages.length) return;
-    const key = await hashPassword(password);
+    const keys = {
+      members: password && (await hashPassword(password)),
+      board: boardPassword && (await hashPassword(boardPassword)),
+    };
     for (const p of membersPages) {
+      const area = areaOf(p.path);
       const result = results.find((r) => r.inputPath.replace(/^\.\//, "") === `src/${p.path}`);
       if (!result) {
         if (isBuild) throw new Error(`[members-area] ${p.path} was not built, so it could not be encrypted.`);
@@ -162,7 +179,12 @@ export default async function (eleventyConfig) {
       }
       const lang = p.path.startsWith("en/") ? "en" : "he";
       const title = (p.content.match(/^title:\s*"?(.*?)"?\s*$/m) || [])[1] || site.name;
-      const locked = await lockPage(result.content, key, { title, ...site[lang].membersArea });
+      const locked = await lockPage(
+        result.content,
+        keys[area],
+        { title, ...site[lang].membersArea, ...(area === "board" ? site[lang].boardPage : {}) },
+        area,
+      );
       fs.writeFileSync(result.outputPath, locked);
     }
     console.log(`[members-area] Encrypted ${membersPages.length} page(s) with StatiCrypt.`);

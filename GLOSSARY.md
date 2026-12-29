@@ -24,6 +24,13 @@ _Avoid_: About
 The single password ADHDoTECH gives its members to open the Members Area; there are no individual member accounts.
 _Avoid_: member login, credentials
 
+**Board Page**:
+The page that helps ADHDoTECH's board members reach out to organizations, people and donors (Hebrew menu label: לדירקטוריון), opened with the Board Password.
+_Avoid_: sales deck, board portal
+
+**Board Password**:
+The single password ADHDoTECH gives its board members to open the Board Page. It differs from the Shared Password.
+
 ## People
 
 **Mentee**:

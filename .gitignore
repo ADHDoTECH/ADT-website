@@ -10,6 +10,7 @@ _site/
 
 # Local settings and secrets (the Shared Password is never committed)
 .shared-password
+.board-password
 .env
 .env.*
 # Plain-text working copies of the Members Area pages (only their encrypted .enc sources are committed)

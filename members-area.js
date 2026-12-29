@@ -6,6 +6,10 @@
 //   members-area/<path>.md       a plain-text working copy, only while editing (git-ignored)
 // <path> is the page's path under src/ (about-1.md -> /about-1, en/about-1.md -> /en/about-1).
 //
+// The Board Page (board.md -> /board, en/board.md -> /en/board) works the same way, but opens
+// with its own Board Password, so members who know the Shared Password can't open it.
+// The Board Password is read from BOARD_PASSWORD or the git-ignored file .board-password.
+//
 // The build (eleventy.config.js) decrypts the sources in memory, builds them like any other page,
 // then encrypts each built page with StatiCrypt and puts a password form in its place.
 //
@@ -17,7 +21,8 @@
 // Commands (npm run members:<command>):
 //   open      decrypt every source into its plain-text working copy, to edit it
 //   seal      encrypt the working copies back into the sources and delete the working copies
-//   password  set or change the Shared Password (asks for it, re-encrypts the sources)
+//   password  set or change the Shared Password (asks for it, re-encrypts the sources);
+//             with `-- --board`, the Board Password
 
 import fs from "node:fs";
 import path from "node:path";
@@ -32,20 +37,30 @@ const { buildStaticryptJS } = require("staticrypt/cli/helpers.js");
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 export const SOURCE_DIR = path.join(ROOT, "members-area");
-const PASSWORD_FILE = path.join(ROOT, ".shared-password");
 const SALT_FILE = path.join(ROOT, ".staticrypt.json");
 const ENC = ".enc";
+
+// The two locked areas, each with its own password. `store` starts the names under which a
+// browser remembers the password, so remembering one area doesn't sign the visitor out of the other.
+const AREAS = {
+  members: { name: "Shared Password", env: "SHARED_PASSWORD", file: ".shared-password", store: "staticrypt" },
+  board: { name: "Board Password", env: "BOARD_PASSWORD", file: ".board-password", store: "adt_board" },
+};
+/** The area a page belongs to: "board" for board.md and en/board.md, else "members". */
+export const areaOf = (rel) => (path.basename(rel) === "board.md" ? "board" : "members");
 
 // Markers the layout puts around a Members Area page's content (base.njk); the lock page
 // replaces what is between them with the password form.
 export const CONTENT_START = "<!-- members-area:content -->";
 export const CONTENT_END = "<!-- /members-area:content -->";
 
-/** The Shared Password, or null when none is set on this machine. */
-export function readPassword() {
-  if (process.env.SHARED_PASSWORD) return process.env.SHARED_PASSWORD;
-  if (!fs.existsSync(PASSWORD_FILE)) return null;
-  const password = fs.readFileSync(PASSWORD_FILE, "utf8").replace(/\r?\n$/, "");
+/** An area's password, or null when none is set on this machine. */
+export function readPassword(area = "members") {
+  const { env, file } = AREAS[area];
+  if (process.env[env]) return process.env[env];
+  const full = path.join(ROOT, file);
+  if (!fs.existsSync(full)) return null;
+  const password = fs.readFileSync(full, "utf8").replace(/\r?\n$/, "");
   return password || null;
 }
 
@@ -82,24 +97,25 @@ function listFiles(ending, dir = SOURCE_DIR) {
   });
 }
 
-const sourcePaths = () => listFiles(".md" + ENC).map((p) => p.slice(0, -ENC.length));
-const workingCopies = () => listFiles(".md");
+const inArea = (area) => (rel) => !area || areaOf(rel) === area;
+const sourcePaths = (area) => listFiles(".md" + ENC).map((p) => p.slice(0, -ENC.length)).filter(inArea(area));
+const workingCopies = (area) => listFiles(".md").filter(inArea(area));
 
 /**
- * The Members Area pages for the build: [{ path: "about-1.md", content }].
+ * One area's pages for the build: [{ path: "about-1.md", content }].
  * Throws when a working copy differs from its source, so nothing unsealed is ever deployed.
  */
-export async function readPages(password) {
+export async function readPages(password, area = "members") {
   const key = await hashPassword(password);
   const pages = [];
-  for (const rel of sourcePaths()) {
+  for (const rel of sourcePaths(area)) {
     const content = await decrypt(fs.readFileSync(path.join(SOURCE_DIR, rel + ENC), "utf8"), key);
     if (content === null) {
-      throw new Error(`members-area/${rel}${ENC} does not open with this Shared Password.`);
+      throw new Error(`members-area/${rel}${ENC} does not open with this ${AREAS[area].name}.`);
     }
     pages.push({ path: rel, content });
   }
-  for (const rel of workingCopies()) {
+  for (const rel of workingCopies(area)) {
     const page = pages.find((p) => p.path === rel);
     const working = fs.readFileSync(path.join(SOURCE_DIR, rel), "utf8");
     if (!page || page.content !== working) {
@@ -123,7 +139,8 @@ async function writeSource(rel, content, key) {
  * The locked page: the built page with its content replaced by the password form,
  * and the whole built page inside it, encrypted.
  */
-export async function lockPage(html, key, words) {
+export async function lockPage(html, key, words, area = "members") {
+  const { store } = AREAS[area];
   const start = html.indexOf(CONTENT_START);
   const end = html.indexOf(CONTENT_END);
   if (start === -1 || end === -1) throw new Error("Members Area page has no content markers (base.njk)");
@@ -140,8 +157,8 @@ export async function lockPage(html, key, words) {
   const script = `<script>
 (async function () {
   const staticrypt = (${buildStaticryptJS()}).init(${JSON.stringify(config)}, {
-    rememberExpirationKey: "staticrypt_expiration",
-    rememberPassphraseKey: "staticrypt_passphrase",
+    rememberExpirationKey: "${store}_expiration",
+    rememberPassphraseKey: "${store}_passphrase",
     replaceHtmlCallback: null,
     clearLocalStorageCallback: null,
   });
@@ -222,19 +239,32 @@ async function askHidden(question) {
   return answer;
 }
 
-function requirePassword() {
-  const password = readPassword();
-  if (!password) {
-    throw new Error("No Shared Password on this machine. Run `npm run members:password` first.");
-  }
-  return password;
+const passwordCommand = (area) => `npm run members:password${area === "board" ? " -- --board" : ""}`;
+
+/** The key of each area, worked out once per command and only for the areas it touches. */
+function areaKeys() {
+  const keys = {};
+  return async (rel) => {
+    const area = areaOf(rel);
+    if (!keys[area]) {
+      const password = readPassword(area);
+      if (!password) {
+        throw new Error(`No ${AREAS[area].name} on this machine. Run \`${passwordCommand(area)}\` first.`);
+      }
+      keys[area] = await hashPassword(password);
+    }
+    return keys[area];
+  };
 }
 
 async function open({ force }) {
-  const key = await hashPassword(requirePassword());
+  const keyOf = areaKeys();
   for (const rel of sourcePaths()) {
+    const key = await keyOf(rel);
     const content = await decrypt(fs.readFileSync(path.join(SOURCE_DIR, rel + ENC), "utf8"), key);
-    if (content === null) throw new Error(`members-area/${rel}${ENC} does not open with this Shared Password.`);
+    if (content === null) {
+      throw new Error(`members-area/${rel}${ENC} does not open with this ${AREAS[areaOf(rel)].name}.`);
+    }
     const working = path.join(SOURCE_DIR, rel);
     if (fs.existsSync(working) && fs.readFileSync(working, "utf8") !== content && !force) {
       throw new Error(`members-area/${rel} has unsealed changes. Seal them, or add --force to overwrite them.`);
@@ -245,8 +275,9 @@ async function open({ force }) {
 }
 
 async function seal() {
-  const key = await hashPassword(requirePassword());
+  const keyOf = areaKeys();
   for (const rel of workingCopies()) {
+    const key = await keyOf(rel);
     const working = path.join(SOURCE_DIR, rel);
     const content = fs.readFileSync(working, "utf8");
     const encPath = path.join(SOURCE_DIR, rel + ENC);
@@ -259,38 +290,50 @@ async function seal() {
   }
 }
 
-async function changePassword() {
-  if (workingCopies().length) throw new Error("Seal the working copies first: npm run members:seal");
-  const rels = sourcePaths();
+async function changePassword(area) {
+  const { name, env, file } = AREAS[area];
+  const rels = sourcePaths(area);
+  // Before an area's first password there is nothing to seal its working copies with.
+  if (workingCopies(area).length && (rels.length || readPassword(area))) {
+    throw new Error("Seal the working copies first: npm run members:seal");
+  }
   let pages = [];
   if (rels.length) {
-    const current = readPassword() || (await askHidden("Current Shared Password: "));
+    const current = readPassword(area) || (await askHidden(`Current ${name}: `));
     const key = await hashPassword(current);
     for (const rel of rels) {
       const content = await decrypt(fs.readFileSync(path.join(SOURCE_DIR, rel + ENC), "utf8"), key);
-      if (content === null) throw new Error("That is not the current Shared Password.");
+      if (content === null) throw new Error(`That is not the current ${name}.`);
       pages.push({ rel, content });
     }
   }
-  const password = await askHidden("New Shared Password: ");
+  const password = await askHidden(`New ${name}: `);
   if (!password) throw new Error("No password given; nothing changed.");
   if ((await askHidden("Type it again: ")) !== password) throw new Error("The two don't match; nothing changed.");
   if (password.length < 12) console.log("Note: a longer password (12+ characters, e.g. a few words) is much harder to guess.");
 
+  if (area === "board" && password === readPassword("members")) {
+    throw new Error("The Board Password must differ from the Shared Password; nothing changed.");
+  }
+
   const key = await hashPassword(password);
   for (const { rel, content } of pages) await writeSource(rel, content, key);
-  if (!process.env.SHARED_PASSWORD) fs.writeFileSync(PASSWORD_FILE, password + "\n", { mode: 0o600 });
+  if (!process.env[env]) fs.writeFileSync(path.join(ROOT, file), password + "\n", { mode: 0o600 });
   console.log(
-    `Saved${process.env.SHARED_PASSWORD ? " (update SHARED_PASSWORD too)" : " in .shared-password"}; ` +
+    `Saved${process.env[env] ? ` (update ${env} too)` : ` in ${file}`}; ` +
       `${pages.length} page source(s) re-encrypted. Build and deploy to put it live.`,
   );
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const [command, ...args] = process.argv.slice(2);
-  const commands = { open: () => open({ force: args.includes("--force") }), seal, password: changePassword };
+  const commands = {
+    open: () => open({ force: args.includes("--force") }),
+    seal,
+    password: () => changePassword(args.includes("--board") ? "board" : "members"),
+  };
   if (!commands[command]) {
-    console.error("Usage: node members-area.js open [--force] | seal | password");
+    console.error("Usage: node members-area.js open [--force] | seal | password [--board]");
     process.exit(1);
   }
   commands[command]().catch((error) => {

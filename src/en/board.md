@@ -39,6 +39,7 @@ templateEngineOverride: njk
 .board .reply{margin:20px 0 0}
 .board details{border-top:1px solid #dcdfe8}.board details:last-of-type{border-bottom:1px solid #dcdfe8}
 .board summary{min-height:52px;padding:12px 4px;font-weight:700;color:var(--blue);cursor:pointer}
+.board .path+details{margin-top:20px}
 .board .fold{padding:0 4px 18px}
 .board .val{display:grid;grid-template-columns:1fr 1fr;gap:20px}.board .val ul{margin:6px 0 0;padding-inline-start:1.2rem}
 .board .mat{list-style:none;margin:0;padding:0}
@@ -52,7 +53,9 @@ templateEngineOverride: njk
 <h2 class="h"><span class="n">1</span>Who are you writing to today?</h2>
 <div class="pick" id="bp-pick"></div>
 <div id="bp-rest" hidden>
-<section class="step"><h2 class="h"><span class="n">2</span>What to offer</h2><ol class="path" id="bp-path"></ol></section>
+<section class="step"><h2 class="h"><span class="n">2</span>What to offer</h2><ol class="path" id="bp-path"></ol>
+<details><summary>What’s in it for them?</summary><div class="fold val" id="bp-val"></div></details>
+</section>
 <section class="step">
 <h2 class="h"><span class="n">3</span>Send a message</h2>
 <div class="names"><label>Contact’s name<input id="bp-contact" autocomplete="off"></label><label>Your name<input id="bp-sender" autocomplete="off"></label></div>
@@ -61,7 +64,6 @@ templateEngineOverride: njk
 <p class="reply"><b>Did they reply?</b> Introduce us by email at <a href="mailto:info@adhdotech.org">info@adhdotech.org</a>, or tell us what interests them. We’ll take it from there.</p>
 </section>
 <section class="step">
-<details><summary>What’s in it for them?</summary><div class="fold val" id="bp-val"></div></details>
 <details><summary>Brochures and links</summary><div class="fold"><ul class="mat" id="bp-mat"></ul></div></details>
 </section>
 </div>

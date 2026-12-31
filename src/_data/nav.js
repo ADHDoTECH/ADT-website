@@ -4,7 +4,7 @@
 // "More info" (/onpager) became "דפי מידע" / "Brochures" on 2026-12-07.
 // The Mentor Kit (/about-1) is in the Members Area, behind the Shared Password:
 // https://github.com/ADHDoTECH/ADT-website/issues/9
-// The Board Page (/board) opens with its own Board Password (added 2026-12-29).
+// "קידום העמותה" / "Promote ADHDoTECH" (/board) was the password-protected Board Page until 2026-12-31.
 
 export default {
   he: [
@@ -23,7 +23,7 @@ export default {
     { label: "כתבו עלינו בעיתונות", href: "/s-projects-side-by-side" },
     { label: "דפי מידע", href: "/onpager" },
     { label: "Blog", href: "/blog" },
-    { label: "לדירקטוריון", href: "/board" },
+    { label: "קידום העמותה", href: "/board" },
   ],
 
   en: [
@@ -42,6 +42,6 @@ export default {
     { label: "In the Press", href: "/en/s-projects-side-by-side" },
     { label: "Brochures", href: "/en/onpager" },
     { label: "Blog", href: "/en/blog" },
-    { label: "For the board", href: "/en/board" },
+    { label: "Promote ADHDoTECH", href: "/en/board" },
   ],
 };

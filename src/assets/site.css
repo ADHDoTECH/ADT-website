@@ -560,7 +560,7 @@ h3 {
   scroll-margin-top: 1rem;
 }
 
-/* The service a link points at (the Board Page's messages link to /org-solutions#lecture etc.). */
+/* The service a link points at (the Promotion Page's messages link to /org-solutions#lecture etc.). */
 .card:target {
   border-color: var(--pink);
   box-shadow: 0 0 0 2px var(--pink);

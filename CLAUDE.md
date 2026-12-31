@@ -54,6 +54,7 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | Videos | unlisted on YouTube (@ADHDoTECH), embedded with `{% youtube "<id>", "<title>" %}` | – |
 | Wix page text and layout, as captured | `wix-export/pages/{he,en}/<slug>.md` (links already point at `/media/` and YouTube) | – |
 | Members Area pages (the Mentor Kit) | `members-area/<path>.md.enc`, encrypted, at the same `<path>` as under `src/`; see Members Area below | `/about-1`, `/en/about-1` |
+| Promotion Page (קידום העמותה): ready messages, services and prices for each kind of contact | `src/board.md`, `src/en/board.md`; texts and links in the page's `D` object. Its links use the ids `#lecture`, `#mapping`, `#managers`, `#ambassador`, `#community` (`/org-solutions`), `#mentees`, `#mentors` (`/mentoring-program`) and `#adhdotech-results` (`/adhd-facts`): keep those ids. It was password-protected until 2026-12-31 | `/board`, `/en/board` |
 | Main menu | `src/_data/nav.js` | – |
 | Header and footer words, email, social links | `src/_data/site.js` | – |
 | Shared layout (header, menu, language switch, footer) | `src/_includes/layouts/base.njk` | – |
@@ -111,7 +112,6 @@ The Mentor Kit (`/about-1`, `/en/about-1`) opens only with the Shared Password (
 - **To change the Shared Password:** `npm run members:password` asks for the new one twice, re-encrypts the sources with it and saves it in `.shared-password`. Then deploy and commit. Members are asked for the new password once.
 - `.staticrypt.json` holds the StatiCrypt salt. It is not secret; keep it as it is, or every member's "remember me" ends.
 - Images the Members Area uses (`src/media/mentor-kit/`) are ordinary public files: nothing private goes there.
-- **The Board Page** (`/board`, `/en/board`; sources `members-area/board.md.enc`, `members-area/en/board.md.enc`) helps board members reach out: ready messages, services, prices and brochures for each kind of contact. It works like the pages above but opens only with the **Board Password** (`BOARD_PASSWORD` or the git-ignored `.board-password`), which must differ from the Shared Password. Set or change it with `npm run members:password -- --board`. Without it `npm run build` fails. `open` and `seal` handle both areas, each with its own password. Its messages link to sections of the site by id: `/org-solutions#lecture`, `#mapping`, `#managers`, `#ambassador`, `#community`, `/mentoring-program#mentees`, `#mentors` and `/adhd-facts#adhdotech-results` (and the same under `/en/`): keep those ids. The page's texts, prices and script are in the encrypted source only: never write them in plain text in the repo.
 - **To check:** `npm run preview`, open `/about-1`, and type the password (David types the real one; Claude may check with a throwaway test password on localhost only).
 
 ## Look

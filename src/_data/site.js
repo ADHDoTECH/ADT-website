@@ -133,11 +133,6 @@ export default {
       helpHref: mailto("סיסמה לאזור החברים - אתר ADHDoTECH"),
       noscript: "כדי לפתוח את הדף הזה צריך להפעיל JavaScript בדפדפן.",
     },
-    // What the Board Page's password form says differently.
-    boardPage: {
-      instructions: "הדף הזה מיועד לחברי הדירקטוריון של ADHDoTECH. הקלידו את סיסמת הדירקטוריון כדי לפתוח אותו.",
-      helpHref: mailto("סיסמה לדף הדירקטוריון - אתר ADHDoTECH"),
-    },
   },
 
   en: {
@@ -202,10 +197,6 @@ export default {
       helpLink: "Write to us",
       helpHref: mailto("Members Area password - ADHDoTECH website"),
       noscript: "Turn on JavaScript in your browser to open this page.",
-    },
-    boardPage: {
-      instructions: "This page is for ADHDoTECH board members. Type the board password to open it.",
-      helpHref: mailto("Board page password - ADHDoTECH website"),
     },
   },
 };

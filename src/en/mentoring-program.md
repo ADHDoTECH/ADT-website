@@ -89,7 +89,7 @@ During the program, you will go through a comprehensive personal mapping of your
 
 {{ quotes(mentees) }}
 
-<section class="band">
+<section class="band" id="mentors">
 
 ## Mentors
 

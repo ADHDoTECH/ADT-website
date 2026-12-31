@@ -27,10 +27,12 @@ services:
     text: A personalized mentoring program that includes about 10 sessions over three months with industry mentors. The program focuses on practical work to address professional challenges and develop the tools to realize employees' superpowers. Data shows a dramatic improvement in participants' effectiveness, focus and ability to express themselves at their best.
     button: { label: 1:1 mentoring, href: "https://forms.monday.com/forms/3fb8671a109e28381f6932c6a1b648a4?r=euc1" }
   - title: ADHD ambassador training
+    id: ambassador
     image: /media/pictures/20241030_131144_edited.jpg
     text: Training an internal representative (a company employee) to keep supporting organizational change and the organization's own initiatives and needs regarding ADHD. We guide the way to preserving employee competency, supporting adjustments to the environment that enable employees with ADHD, maximizing human capital and highlighting the organization's brand as socially inclusive and diverse.
     button: { label: ADHD ambassador, href: "https://forms.monday.com/forms/3fb8671a109e28381f6932c6a1b648a4?r=euc1" }
   - title: Community
+    id: community
     image: /media/pictures/dsf6278.jpg
     text: Join an active community of high-tech workers with ADHD, a place where you can expand connections, collaborate and gain mutual support. We hold monthly Zoom lectures (in Hebrew), meetups and events that allow participants to learn, get to know each other and grow stronger.
     button: { label: Community, href: "https://forms.monday.com/forms/3fb8671a109e28381f6932c6a1b648a4?r=euc1" }

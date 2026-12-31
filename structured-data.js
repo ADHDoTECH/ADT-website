@@ -120,7 +120,8 @@ function pastEvent(e, lang) {
     return `${e.date}T${hhmm}:00${israelOffset(e.date, hhmm)}`;
   };
   const place = e.location ? e.location[lang] : null;
-  const online = place === "Zoom";
+  // `online: true` marks a webinar whose location text isn't "Zoom".
+  const online = e.online || place === "Zoom";
   const id = abs(`${lang === "he" ? "" : "/en"}/blank-1`) + `#${e.wixSlug}`;
   return {
     "@type": "EducationEvent",
@@ -139,6 +140,9 @@ function pastEvent(e, lang) {
     }),
     ...(e.image && { image: abs(e.image) }),
     ...(e.recording && { recordedIn: { "@type": "CreativeWork", url: e.recording } }),
+    ...(e.speakers && {
+      performer: e.speakers.map((s) => ({ "@type": "Person", name: s[lang] })),
+    }),
     organizer: { "@id": orgId },
   };
 }

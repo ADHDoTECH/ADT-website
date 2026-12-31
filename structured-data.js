@@ -120,8 +120,7 @@ function pastEvent(e, lang) {
     return `${e.date}T${hhmm}:00${israelOffset(e.date, hhmm)}`;
   };
   const place = e.location ? e.location[lang] : null;
-  // `online: true` marks a webinar whose location text isn't "Zoom".
-  const online = e.online || place === "Zoom";
+  const online = place === "Zoom";
   const id = abs(`${lang === "he" ? "" : "/en"}/blank-1`) + `#${e.wixSlug}`;
   return {
     "@type": "EducationEvent",

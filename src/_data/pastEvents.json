@@ -12,6 +12,10 @@
     },
     "image": "/media/lecture-2025-10-28.webp",
     "location": { "he": "Zoom", "en": "Zoom" },
+    "free": true,
+    "speakers": [
+      { "he": "ד״ר רוית גרומברג ורדי", "en": "Dr. Ravit Grumberg Vardi" }
+    ],
     "recording": null,
     "wixSlug": "hrzt-wqtwbri-nsym-m-hprt-qsb-wpltnwt-ytr-hm-ys-dbr-kzh-bkll-dr-rwyt-grwmbrg-wrdy"
   },
@@ -28,6 +32,11 @@
     },
     "image": "/media/lecture-2025-07-16.webp",
     "location": { "he": "Zoom", "en": "Zoom" },
+    "free": true,
+    "speakers": [
+      { "he": "נוהר אבלס", "en": "Nohar Abeles" },
+      { "he": "גת ברמי", "en": "Gat Barami" }
+    ],
     "recording": null,
     "wixSlug": "hrzt-ywlyi-yk-strs-hwrs-lkm-t-hrykwz-nwhr-bls-wgt-brmy-mrkz-slmym"
   },
@@ -43,7 +52,11 @@
       "en": "ADHD in women is a known condition, and still it isn't talked about enough.\nIt can hide behind high functioning, a polite smile or endless people-pleasing.\nBut inside? Overload, overwhelm, a gap between potential and reality, and the feeling that \"something is wrong with me\"."
     },
     "image": "/media/events/lecture-2025-06-17.png",
-    "location": { "he": "רחל כהן מנירום", "en": "Rachel Cohen of Nirum" },
+    "location": { "he": "Zoom", "en": "Zoom" },
+    "free": true,
+    "speakers": [
+      { "he": "רחל כהן מנירום", "en": "Rachel Cohen" }
+    ],
     "recording": null,
     "wixSlug": "tqsybw-rg-hprt-qsb-zl-nsym"
   },
@@ -60,6 +73,11 @@
     },
     "image": "/media/events/lecture-2025-03-19.webp",
     "location": { "he": "Zoom", "en": "Zoom" },
+    "free": true,
+    "speakers": [
+      { "he": "נוהר אבלס", "en": "Nohar Abeles" },
+      { "he": "גת ברמי", "en": "Gat Barami" }
+    ],
     "recording": null,
     "wixSlug": "typwl-qwgpn-yk-zh-wbd-wyk-zh-ysnh-t-ykwt-hhyym-slk"
   },
@@ -76,6 +94,10 @@
     },
     "image": "/media/events/lecture-2025-02-24.webp",
     "location": { "he": "Zoom", "en": "Zoom" },
+    "free": true,
+    "speakers": [
+      { "he": "חגית קליימן", "en": "Hagit Kleiman" }
+    ],
     "recording": null,
     "wixSlug": "hsmym-phdym-wyk-mnhlym-wtm"
   }

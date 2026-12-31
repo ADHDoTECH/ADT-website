@@ -143,6 +143,16 @@ function pastEvent(e, lang) {
     ...(e.speakers && {
       performer: e.speakers.map((s) => ({ "@type": "Person", name: s[lang] })),
     }),
+    // Entry was free. The event is over, so registration is closed: Google's nearest value is SoldOut.
+    ...(e.free && {
+      offers: {
+        "@type": "Offer",
+        price: 0,
+        priceCurrency: "ILS",
+        availability: "https://schema.org/SoldOut",
+        url: id,
+      },
+    }),
     organizer: { "@id": orgId },
   };
 }

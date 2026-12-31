@@ -12,6 +12,7 @@
     },
     "image": "/media/lecture-2025-10-28.webp",
     "location": { "he": "Zoom", "en": "Zoom" },
+    "free": true,
     "speakers": [
       { "he": "ד״ר רוית גרומברג ורדי", "en": "Dr. Ravit Grumberg Vardi" }
     ],
@@ -31,6 +32,7 @@
     },
     "image": "/media/lecture-2025-07-16.webp",
     "location": { "he": "Zoom", "en": "Zoom" },
+    "free": true,
     "speakers": [
       { "he": "נוהר אבלס", "en": "Nohar Abeles" },
       { "he": "גת ברמי", "en": "Gat Barami" }
@@ -52,6 +54,7 @@
     "image": "/media/events/lecture-2025-06-17.png",
     "location": { "he": "רחל כהן מנירום", "en": "Rachel Cohen of Nirum" },
     "online": true,
+    "free": true,
     "speakers": [
       { "he": "רחל כהן מנירום", "en": "Rachel Cohen" }
     ],
@@ -71,6 +74,7 @@
     },
     "image": "/media/events/lecture-2025-03-19.webp",
     "location": { "he": "Zoom", "en": "Zoom" },
+    "free": true,
     "speakers": [
       { "he": "נוהר אבלס", "en": "Nohar Abeles" },
       { "he": "גת ברמי", "en": "Gat Barami" }
@@ -91,6 +95,7 @@
     },
     "image": "/media/events/lecture-2025-02-24.webp",
     "location": { "he": "Zoom", "en": "Zoom" },
+    "free": true,
     "speakers": [
       { "he": "חגית קליימן", "en": "Hagit Kleiman" }
     ],

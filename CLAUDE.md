@@ -46,6 +46,7 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 | Hebrew page | `src/<wix-path>.md` (home: `src/index.njk`) | `/<wix-path>` |
 | English page | `src/en/<wix-path>.md`, same file name as the Hebrew page | `/en/<wix-path>` |
 | Blog post | `src/post/<slug>.md`, the slug as on Wix; layout `src/_includes/layouts/post.njk` | `/post/<slug>` |
+| Blog authors' one-line bio (shown under the author, and in the BlogPosting data) | `src/_data/authors.json`, keyed by the post's `author`, `he` and `en`, optional `sameAs` profile link. An author not listed gets no bio | – |
 | English blog post | `src/en/post/<slug>.md`, the same file name as the Hebrew post | `/en/post/<slug>` |
 | Blog list | `src/blog.md`, `src/en/blog.md`; layout `src/_includes/layouts/blog.njk` lists the language's posts, newest first | `/blog`, `/en/blog` |
 | Past Events | data: `src/_data/pastEvents.json`, one entry per Past Event, newest first (date, time, title, description and location per language, speakers, image, recording link, Wix slug; `free: true` when entry was free); listed by the events page (`/blank-1`) and Recent Lectures (`/events-recording`). Each entry's old `/event-details/<slug>` redirects to its place in the list (`firebase.json`) | – |

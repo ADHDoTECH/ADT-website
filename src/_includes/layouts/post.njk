@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
-{#- A blog post: title, author, date and reading time, then the post. Its front matter also has
+{#- A blog post: title, author, date and reading time, the author's one-line bio (src/_data/authors.json), then the post. Its front matter also has
     `image` (the cover: the blog list and social sharing) and `excerpt` (the blog list).
     Hebrew posts are in src/post/, English posts in src/en/post/ under the same file name. -#}
 {%- set t = site[lang] -%}
@@ -16,6 +16,10 @@ layout: layouts/base.njk
       <span>{{ minutesToRead }} {{ t.minutesToRead }}</span>
       {%- endif %}
     </p>
+    {%- set bio = authors[author][lang] if authors[author] %}
+    {%- if bio %}
+    <p class="post-author-bio">{{ bio }}</p>
+    {%- endif %}
   </header>
   {{ content | safe }}
   <footer class="post-footer">

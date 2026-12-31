@@ -69,7 +69,7 @@
       },
       {
         "regex": "^/(en/)?_files/ugd/fda54b_ab48ba507d9c4f419f2f09d7a6e2d267\\.pdf$",
-        "destination": "/media/pdf/org-mapping-he.pdf",
+        "destination": "/media/pdf/managers-training-he.pdf",
         "type": 301
       },
       {

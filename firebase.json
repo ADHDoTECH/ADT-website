@@ -28,6 +28,11 @@
         "type": 301
       },
       {
+        "regex": "^/(אודות|%D7%90%D7%95%D7%93%D7%95%D7%AA)/?$",
+        "destination": "/about",
+        "type": 301
+      },
+      {
         "regex": "^/(?<page>[^/]|[^/][^/][^/]+|[^e/][^/]|e[^n/])/$",
         "destination": "/:page",
         "type": 301

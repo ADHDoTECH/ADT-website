@@ -8,7 +8,11 @@
 //   - a page with `listsPastEvents: true` lists every Past Event (src/_data/pastEvents.json).
 // The layout (base.njk) calls it through the `structuredData` filter. See CLAUDE.md, GEO.
 
+import { readFileSync } from "node:fs";
 import site from "./src/_data/site.js";
+
+// Each blog author's one-line bio per language, and a profile link (also shown under the post).
+const authors = JSON.parse(readFileSync(new URL("./src/_data/authors.json", import.meta.url), "utf8"));
 
 const org = site.organization;
 const orgId = `${site.url}/#organization`;
@@ -170,7 +174,14 @@ function blogPosting(d, pageUrl) {
     datePublished: isoDate(d.date),
     dateModified: isoDate(d.updated || d.date),
     inLanguage: d.lang,
-    author: { "@type": "Person", name: d.author || site.name },
+    author: d.author
+      ? {
+          "@type": "Person",
+          name: d.author,
+          ...(authors[d.author]?.[d.lang] && { description: authors[d.author][d.lang] }),
+          ...(authors[d.author]?.sameAs && { sameAs: authors[d.author].sameAs }),
+        }
+      : { "@type": "Person", name: site.name },
     publisher: { "@id": orgId },
     isPartOf: { "@id": abs(d.lang === "he" ? "/blog" : "/en/blog") },
   };

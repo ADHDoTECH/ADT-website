@@ -29,7 +29,7 @@ mentors:
     name: "Racheli Ben-Zvi, mentor"
     image: /media/people/img_3205_edited.jpg
     link: https://www.linkedin.com/in/racheli-ben-zvi-84a8581/
-faq: ["Frequently asked questions"]
+faq: ["Questions for mentors", "Frequently asked questions"]
 ---
 {% from "components.njk" import stats, quotes %}
 # Our unique mentoring program for ADHDoers: the path to success in high-tech
@@ -115,6 +115,36 @@ The program is managed and supervised by professionals who themselves successful
 
 {{ quotes(mentors) }}
 
+## Questions for mentors
+
+### Who can be a mentor?
+
+High-tech professionals with ADHD who manage it well, thrive at work and enjoy working with people. Mentors share the same challenges and the same work culture as their mentees.
+
+### How are mentors chosen?
+
+Every candidate goes through a screening process before joining and being matched with a mentee.
+
+### What training do mentors get?
+
+Comprehensive training in mentoring techniques, reference material on ADHD, and enrichment workshops.
+
+### Who supports me during the program?
+
+The program manager and her team support you from registration to the end: matching you with a mentee, close guidance and ongoing feedback.
+
+### How much time does it take?
+
+The program lasts 12 weeks, with about 10 one-hour sessions with your mentee, on Zoom or in person.
+
+### How do I know my mentee is committed?
+
+Every mentee is screened and makes a donation to the nonprofit before starting, to make sure they are committed to the process and to your sessions.
+
+### What do I get out of it?
+
+The chance to inspire people with ADHD who are starting out in high-tech, and to show them that success is possible: you. You also get training and professional material, and a place in a community that helps people with ADHD succeed in their careers.
+
 ## Frequently asked questions
 
 ### What does the ADHDoTECH mentoring program include?
@@ -124,6 +154,10 @@ The mentoring program provides support and personal guidance to employees with A
 ### How long does the mentoring program last?
 
 The program lasts 12 weeks and consists of 10 sessions.
+
+### What does it cost to take part, and who can pay for it?
+
+Taking part involves a donation of 1,500 NIS to the nonprofit, which funds our ongoing social work. Your employer or another organisation can fund the donation for you. If they do, they also receive the summary report at the end of the program, if you agree. Want to ask your employer? Write to [info@adhdotech.org](mailto:info@adhdotech.org) and we'll help.
 
 ### How are the meetings in the mentoring program held?
 

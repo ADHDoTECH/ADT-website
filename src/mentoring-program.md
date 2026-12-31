@@ -87,7 +87,7 @@ faq: ["שאלות נפוצות"]
 
 {{ quotes(mentees) }}
 
-<section class="band">
+<section class="band" id="mentors">
 
 ## מנטורים
 

@@ -74,7 +74,7 @@ npm run deploy       # build, then firebase deploy --only hosting --project adt-
 - Contact and Donate are email links to info@adhdotech.org (`site.js`). Stage 1 has no forms, payments or logins.
 - Removed Wix pages redirect to the home page of their language (`/` or `/en/`), with a 301 in `firebase.json`.
 - `/mentoring` redirects to `/mentoring-program`: a Google Ads ad links to it. Keep it while ads may use it.
-- The old Wix PDF addresses (`/_files/ugd/<id>.pdf`, also under `/en/`) redirect to the same PDFs in `/media/pdf/`: Google Ads sitelinks use them. Keep them, and if a PDF is renamed, update its redirect.
+- The old Wix PDF addresses (`/_files/ugd/<id>.pdf`, also under `/en/`) redirect to the same PDFs in `/media/pdf/`: Google Ads sitelinks use them. Keep them, and if a PDF is renamed, update its redirect. One goes elsewhere on purpose: the old Hebrew org mapping address (`fda54b_ab48…`) opens `managers-training-he.pdf`, because the Hebrew manager workshop ad uses it.
 
 ## GEO: Answer Engines
 
